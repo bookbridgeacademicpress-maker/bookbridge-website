@@ -1,26 +1,29 @@
-BOOKBRIDGE ACADEMIC PRESS WEBSITE
-=================================
+BOOKBRIDGE ACADEMIC PRESS WEBSITE — UPDATED STATIC VERSION
 
-This is a static multi-page website package.
+FILES
+- index.html, about.html, books.html, book.html, insights.html, publish.html, contact.html
+- books.json (catalogue data)
+- assets/style.css and assets/main.js
+- books/ folders (put your original cover and preview images here)
 
-PAGES
-- index.html (Home)
-- about.html
-- books.html
-- publish.html
-- insights.html
-- contact.html
+IMPORTANT IMAGE UPLOADS
+Copy your original image files from your computer into the paths below. File names and uppercase/lowercase must match exactly:
+1) books/EGSP/preview-1.jpg
+   books/EGSP/preview-2.jpg
+2) books/ddfsngtas/preview-1.png
+   books/ddfsngtas/preview-2.jpg
+3) books/Front page.jpg
+4) books/ip/preview-1.jpg
+   books/ip/preview-2.jpg
+5) books/llp/preview-1.jpg
+   books/llp/preview-2.jpg
+6) books/nanna/preview-1.jpg through preview-4.jpg
 
-BEFORE LAUNCH
-1. Open index.html locally to preview the site.
-2. The four book panels are illustrative CSS artwork, NOT actual book cover images.
-3. Author names, ISBNs and prices are intentionally omitted because verified details were not available in the supplied company profile text.
-4. The contact form opens the visitor's email application. It does not store submissions or send them to a database.
-5. Google Fonts are loaded from Google Fonts; if unavailable, fallback fonts are used.
-6. Replace illustrative book panels with actual cover images before treating the catalogue as final.
+NANNA cover is currently set to its Amazon image URL in books.json. If you have a local cover file, upload it to books/nanna/cover.jpg and change the "cover" value for NANNA in books.json to "/books/nanna/cover.jpg".
 
-DEPLOYMENT
-This folder can be uploaded to a static hosting provider. Keep index.html at the root of the uploaded folder.
-To use bookbridgeap.com, first deploy and test the site on the host's temporary address, then connect the domain using the DNS instructions provided by the host. Do not change nameservers or DNS records until the hosting account and target records are confirmed.
+The Essentials of General and Systemic Pharmacology description was not supplied in the catalogue information. The current text is a clearly marked neutral placeholder; replace it with the approved description before publishing.
 
-No paid plan is required for the files themselves. Domain registration remains separate from website hosting.
+HOW TO UPLOAD
+Upload/replace all files in the root of your GitHub repository. Upload the assets folder and books folder with their contents, not just the folder names. Keep the folder structure. Commit the changes to the main branch; Vercel should redeploy automatically.
+
+This is a static HTML website. No build command is required; output directory is /.
