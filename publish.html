@@ -99,6 +99,103 @@
       </div>
 
       <p class="small-note">Service scope, timelines and charges are discussed individually after reviewing the project.</p>
+
+      <section class="proposal-section" aria-labelledby="proposal-heading">
+        <div class="proposal-heading">
+          <p class="eyebrow">START YOUR PUBLISHING JOURNEY</p>
+          <h2 id="proposal-heading">Submit Your Book Proposal</h2>
+          <p>Tell us about your book and the support you are looking for. Our team can review your requirements and contact you about possible next steps.</p>
+        </div>
+
+        <form class="proposal-form" id="book-proposal-form">
+          <div class="proposal-form-grid">
+            <div class="proposal-field">
+              <label for="author-name">Full name <span>*</span></label>
+              <input id="author-name" name="author-name" type="text" placeholder="Enter your full name" required>
+            </div>
+            <div class="proposal-field">
+              <label for="author-email">Email address <span>*</span></label>
+              <input id="author-email" name="author-email" type="email" placeholder="name@example.com" required>
+            </div>
+            <div class="proposal-field">
+              <label for="author-phone">Mobile / WhatsApp number <span>*</span></label>
+              <input id="author-phone" name="author-phone" type="tel" placeholder="Include country code" required>
+            </div>
+            <div class="proposal-field">
+              <label for="author-location">City and country <span>*</span></label>
+              <input id="author-location" name="author-location" type="text" placeholder="e.g. Hyderabad, India" required>
+            </div>
+            <div class="proposal-field">
+              <label for="author-institution">Institution / organisation</label>
+              <input id="author-institution" name="author-institution" type="text" placeholder="Optional">
+            </div>
+            <div class="proposal-field">
+              <label for="author-designation">Designation / profession</label>
+              <input id="author-designation" name="author-designation" type="text" placeholder="Optional">
+            </div>
+            <div class="proposal-field proposal-field-full">
+              <label for="book-title">Proposed book title <span>*</span></label>
+              <input id="book-title" name="book-title" type="text" placeholder="Enter the working title of your book" required>
+            </div>
+            <div class="proposal-field">
+              <label for="book-category">Book category <span>*</span></label>
+              <select id="book-category" name="book-category" required>
+                <option value="">Select a category</option>
+                <option>Academic textbook</option>
+                <option>Reference book</option>
+                <option>Practical / laboratory manual</option>
+                <option>Research / technical book</option>
+                <option>Literature / general-interest book</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="proposal-field">
+              <label for="manuscript-status">Manuscript status</label>
+              <select id="manuscript-status" name="manuscript-status">
+                <option value="">Select current status</option>
+                <option>Completed</option>
+                <option>In progress</option>
+                <option>Not started</option>
+                <option>Requires editing or development</option>
+              </select>
+            </div>
+            <div class="proposal-field proposal-field-full">
+              <label for="book-summary">Brief description of your book <span>*</span></label>
+              <textarea id="book-summary" name="book-summary" rows="5" placeholder="Describe the subject, key topics and purpose of your proposed book." required></textarea>
+            </div>
+            <div class="proposal-field">
+              <label for="target-readers">Intended readers</label>
+              <input id="target-readers" name="target-readers" type="text" placeholder="e.g. undergraduate students, researchers">
+            </div>
+            <div class="proposal-field">
+              <label for="page-count">Approximate page count</label>
+              <input id="page-count" name="page-count" type="number" min="1" placeholder="If known">
+            </div>
+            <fieldset class="proposal-field proposal-field-full">
+              <legend>What support are you looking for?</legend>
+              <div class="proposal-check-grid">
+                <label><input type="checkbox" name="services" value="Editing and proofreading"> Editing and proofreading</label>
+                <label><input type="checkbox" name="services" value="Manuscript formatting"> Manuscript formatting</label>
+                <label><input type="checkbox" name="services" value="Cover design"> Cover design</label>
+                <label><input type="checkbox" name="services" value="ISBN assistance"> ISBN assistance</label>
+                <label><input type="checkbox" name="services" value="Publishing setup"> Publishing setup</label>
+                <label><input type="checkbox" name="services" value="Print-on-demand"> Print-on-demand</label>
+                <label><input type="checkbox" name="services" value="Distribution support"> Distribution support</label>
+                <label><input type="checkbox" name="services" value="Author promotion"> Author promotion</label>
+                <label><input type="checkbox" name="services" value="Need guidance"> I need guidance</label>
+              </div>
+            </fieldset>
+            <div class="proposal-field proposal-field-full">
+              <label for="additional-details">Additional information</label>
+              <textarea id="additional-details" name="additional-details" rows="4" placeholder="Share any other details or questions about your project."></textarea>
+            </div>
+          </div>
+
+          <p class="proposal-privacy">Please do not include confidential personal documents at this stage. Any manuscript or supporting files requested for review will be collected through a secure submission method in the next step.</p>
+          <button class="btn btn-gold proposal-submit" type="button" disabled>Online submission coming soon</button>
+          <p class="proposal-status" role="status">This proposal form is being prepared. Submission and file-upload facilities will be enabled shortly.</p>
+        </form>
+      </section>
     </div>
   </section>
 </main>
