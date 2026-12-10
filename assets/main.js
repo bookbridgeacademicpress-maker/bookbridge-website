@@ -284,11 +284,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       ).join("");
 
       const enquiryUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello BookBridge, I would like to enquire about " + b.title)}`;
+      const whatsappIcon = `<svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.43ZM12.08 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.94 9.92Zm5.45-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>`;
       const primaryAction = b.amazon
         ? `<a class="btn btn-gold" href="${escapeHtml(b.amazon)}" target="_blank" rel="noopener">Buy on Amazon</a>`
-        : `<a class="btn btn-gold" href="${enquiryUrl}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`;
+        : `<a class="btn btn-gold whatsapp-action" href="${enquiryUrl}" target="_blank" rel="noopener">${whatsappIcon}<span>Enquire on WhatsApp</span></a>`;
       const whatsappAction = b.amazon
-        ? `<a class="btn btn-light detail-whatsapp" href="${enquiryUrl}" target="_blank" rel="noopener">Ask About This Book</a>`
+        ? `<a class="btn btn-light detail-whatsapp whatsapp-action" href="${enquiryUrl}" target="_blank" rel="noopener">${whatsappIcon}<span>Ask About This Book</span></a>`
         : "";
 
       detail.innerHTML = `
@@ -348,6 +349,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const detailStyle = document.createElement("style");
       detailStyle.textContent = `
+        .whatsapp-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; }
+        .whatsapp-icon { width:19px; height:19px; flex:0 0 19px; color:#25D366; }
         .detail-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
         .detail-actions .btn { min-width:190px; }
         .detail-actions .detail-whatsapp { border:1px solid var(--gold); }
