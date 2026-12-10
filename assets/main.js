@@ -205,6 +205,15 @@ function createLightbox() {
   `;
 
   document.body.appendChild(dialog);
+
+  // Close with the X button or by clicking the dark backdrop.
+  dialog.querySelector(".lightbox-close").addEventListener("click", () => {
+    if (dialog.open) dialog.close();
+  });
+
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog && dialog.open) dialog.close();
+  });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
