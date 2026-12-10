@@ -963,3 +963,47 @@ a {
     transition: none;
   }
 }
+
+
+/* CATALOGUE SUBJECT FILTER */
+.catalogue-tools {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.category-filter select {
+  min-width: 245px;
+  max-width: 100%;
+  padding: 13px 36px 13px 13px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 12px "DM Sans", sans-serif;
+}
+
+.category-filter select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .category-filter {
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .category-filter select {
+    width: 100%;
+    min-width: 0;
+  }
+}
