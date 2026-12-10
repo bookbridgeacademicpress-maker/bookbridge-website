@@ -283,9 +283,13 @@ document.addEventListener("DOMContentLoaded", async () => {
           aria-label="Enlarge preview page from ${escapeHtml(b.title)}">`
       ).join("");
 
-      const amazon = b.amazon
+      const enquiryUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello BookBridge, I would like to enquire about " + b.title)}`;
+      const primaryAction = b.amazon
         ? `<a class="btn btn-gold" href="${escapeHtml(b.amazon)}" target="_blank" rel="noopener">Buy on Amazon</a>`
-        : `<a class="btn btn-gold" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello BookBridge, I would like to enquire about " + b.title)}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`;
+        : `<a class="btn btn-gold" href="${enquiryUrl}" target="_blank" rel="noopener">Enquire on WhatsApp</a>`;
+      const whatsappAction = b.amazon
+        ? `<a class="btn btn-light detail-whatsapp" href="${enquiryUrl}" target="_blank" rel="noopener">Ask About This Book</a>`
+        : "";
 
       detail.innerHTML = `
         <div class="detail-layout">
@@ -316,10 +320,49 @@ document.addEventListener("DOMContentLoaded", async () => {
               `).join("")}
             </dl>
 
-            ${amazon}
+            <div class="detail-actions">
+              ${primaryAction}
+              ${whatsappAction}
+            </div>
           </div>
         </div>
       `;
+
+      const relatedBooks = books.filter(book => book.id !== b.id).slice(0, 3);
+      if (relatedBooks.length) {
+        detail.insertAdjacentHTML("beforeend", `
+          <section class="related-books" aria-labelledby="related-books-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">CONTINUE EXPLORING</p>
+                <h2 id="related-books-title">Related Books</h2>
+              </div>
+              <a class="text-link" href="/books.html">View All Books <span>→</span></a>
+            </div>
+            <div class="book-grid book-grid-wide">
+              ${relatedBooks.map(cardMarkup).join("")}
+            </div>
+          </section>
+        `);
+      }
+
+      const detailStyle = document.createElement("style");
+      detailStyle.textContent = `
+        .detail-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+        .detail-actions .btn { min-width:190px; }
+        .detail-actions .detail-whatsapp { border:1px solid var(--gold); }
+        .related-books { margin-top:76px; padding-top:48px; border-top:1px solid var(--line); }
+        .related-books .section-heading { align-items:end; }
+        .related-books .section-heading h2 { font:600 clamp(28px,3vw,38px)/1.2 "Playfair Display",serif; color:var(--navy); margin:0; }
+        .related-books .section-heading .eyebrow { margin-bottom:10px; }
+        @media(max-width:600px) {
+          .detail-actions { flex-direction:column; }
+          .detail-actions .btn { width:100%; }
+          .related-books { margin-top:52px; padding-top:35px; }
+          .related-books .section-heading { align-items:flex-start; flex-direction:column; }
+        }
+      `;
+      document.head.appendChild(detailStyle);
 
       createLightbox();
 
