@@ -107,7 +107,12 @@
           <p>Tell us about your book and the support you are looking for. Our team can review your requirements and contact you about possible next steps.</p>
         </div>
 
-        <form class="proposal-form" id="book-proposal-form">
+        <form class="proposal-form" id="book-proposal-form"
+          action="https://formsubmit.co/bookbridgeacademicpress@gmail.com"
+          method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="New Book Publishing Proposal - BookBridge Academic Press">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_url" value="https://bookbridge-website-9g9mk7kvu.vercel.app/publish.html">
           <div class="proposal-form-grid">
             <div class="proposal-field">
               <label for="author-name">Full name <span>*</span></label>
@@ -115,7 +120,7 @@
             </div>
             <div class="proposal-field">
               <label for="author-email">Email address <span>*</span></label>
-              <input id="author-email" name="author-email" type="email" placeholder="name@example.com" required>
+              <input id="author-email" name="email" type="email" placeholder="name@example.com" required>
             </div>
             <div class="proposal-field">
               <label for="author-phone">Mobile / WhatsApp number <span>*</span></label>
@@ -186,14 +191,27 @@
               </div>
             </fieldset>
             <div class="proposal-field proposal-field-full">
+              <label for="sample-manuscript">Upload sample manuscript / chapter (PDF, DOC or DOCX; optional)</label>
+              <input id="sample-manuscript" name="sample-manuscript" type="file" accept=".pdf,.doc,.docx">
+            </div>
+            <div class="proposal-field">
+              <label for="author-cv">Upload author CV (PDF or DOC/DOCX; optional)</label>
+              <input id="author-cv" name="author-cv" type="file" accept=".pdf,.doc,.docx">
+            </div>
+            <div class="proposal-field">
+              <label for="author-photo">Upload author photograph (JPG or PNG; optional)</label>
+              <input id="author-photo" name="author-photo" type="file" accept=".jpg,.jpeg,.png">
+            </div>
+            <div class="proposal-field proposal-field-full">
               <label for="additional-details">Additional information</label>
               <textarea id="additional-details" name="additional-details" rows="4" placeholder="Share any other details or questions about your project."></textarea>
             </div>
           </div>
 
-          <p class="proposal-privacy">Please do not include confidential personal documents at this stage. Any manuscript or supporting files requested for review will be collected through a secure submission method in the next step.</p>
-          <button class="btn btn-gold proposal-submit" type="button" disabled>Online submission coming soon</button>
-          <p class="proposal-status" role="status">This proposal form is being prepared. Submission and file-upload facilities will be enabled shortly.</p>
+          <p class="proposal-privacy">By submitting this form, you agree that BookBridge Academic Press may use the information and files provided to review your publishing enquiry and contact you about it. Please upload only material you are authorised to share. The combined size of all attachments must not exceed 10 MB. Submission does not guarantee acceptance or publication.</p>
+          <label class="proposal-consent"><input type="checkbox" name="consent" value="I agree to be contacted about this publishing proposal." required> I agree to be contacted by BookBridge Academic Press regarding this proposal. <span>*</span></label>
+          <button class="btn btn-gold proposal-submit" type="submit">Submit Book Proposal</button>
+          <p class="proposal-status" role="status">Your proposal will be sent to BookBridge Academic Press by email. On your first test submission, FormSubmit will send an activation email to confirm the receiving address.</p>
         </form>
       </section>
     </div>
