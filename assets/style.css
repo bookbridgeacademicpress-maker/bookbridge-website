@@ -1143,3 +1143,102 @@ a {
     transition: none;
   }
 }
+
+
+/* BOOK PROPOSAL FORM */
+.proposal-section {
+  margin-top: 68px;
+  padding: 42px;
+  background: #f0ece3;
+  border: 1px solid var(--line);
+}
+.proposal-heading {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+.proposal-heading .eyebrow { margin-bottom: 12px; }
+.proposal-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font: 600 clamp(30px, 4vw, 43px)/1.15 "Playfair Display", serif;
+}
+.proposal-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.proposal-form {
+  padding: 30px;
+  background: #fbf9f4;
+  border: 1px solid var(--line);
+}
+.proposal-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+.proposal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.proposal-field-full { grid-column: 1 / -1; }
+.proposal-field label,
+.proposal-field legend {
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+.proposal-field label span { color: #9a6f38; }
+.proposal-field input:not([type="checkbox"]),
+.proposal-field select,
+.proposal-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d8d1c4;
+  border-radius: 2px;
+  background: #fff;
+  color: var(--ink);
+  font: 13px "DM Sans", sans-serif;
+}
+.proposal-field textarea { resize: vertical; min-height: 120px; }
+.proposal-field input:focus,
+.proposal-field select:focus,
+.proposal-field textarea:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.proposal-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 18px;
+  padding: 12px 0 2px;
+}
+.proposal-check-grid label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.proposal-check-grid input { accent-color: var(--navy); margin-top: 3px; }
+.proposal-privacy,
+.proposal-status {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.proposal-submit { margin-top: 10px; border: 0; cursor: not-allowed; opacity: .65; }
+.proposal-status { margin: 12px 0 0; }
+@media (max-width: 650px) {
+  .proposal-section { margin-top: 45px; padding: 22px 14px; }
+  .proposal-form { padding: 20px 14px; }
+  .proposal-form-grid,
+  .proposal-check-grid { grid-template-columns: 1fr; }
+}
