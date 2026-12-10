@@ -13,7 +13,8 @@
     "pages": "192",
     "isbn": "978-81-687578-1-3",
     "publisher": "Bookbridge Academic Press",
-    "description": "A textbook covering the foundations of general and systemic pharmacology for pharmacy learners. Add or replace this description with the publisher-approved book description before publication."
+    "description": "A textbook covering the foundations of general and systemic pharmacology for pharmacy learners. Add or replace this description with the publisher-approved book description before publication.",
+    "category": "pharmacy"
   },
   {
     "id": "ddfs",
@@ -29,7 +30,8 @@
     "pages": "214",
     "isbn": "978-81-687578-2-0",
     "publisher": "Bookbridge Academic Press",
-    "description": "Drug Delivery & Formulation Science: Next-Generation Therapeutics & Advanced Systems explores the evolving field of pharmaceutical formulation and drug delivery. Authored by Mr. P. Mukund, Mr. T. K. Shivaramakrishna, Dr. Cevella Saritha, and Dr. Macharla Venkata Ramana, this book is intended for pharmacy students, educators, researchers, and professionals interested in formulation science and modern drug delivery approaches."
+    "description": "Drug Delivery & Formulation Science: Next-Generation Therapeutics & Advanced Systems explores the evolving field of pharmaceutical formulation and drug delivery. Authored by Mr. P. Mukund, Mr. T. K. Shivaramakrishna, Dr. Cevella Saritha, and Dr. Macharla Venkata Ramana, this book is intended for pharmacy students, educators, researchers, and professionals interested in formulation science and modern drug delivery approaches.",
+    "category": "pharmacy"
   },
   {
     "id": "plant",
@@ -43,7 +45,8 @@
     "pages": "145",
     "isbn": "978-81-687578-6-8",
     "publisher": "BookBridge Academic Press",
-    "description": "This practical laboratory manual introduces pharmacy students to the fundamental concepts and experimental techniques of Pharmacognosy. Designed with reference to the BP105T practical curriculum, it provides structured guidance for understanding crude drugs, medicinal plants and their pharmaceutical significance. The manual covers practical activities involving the identification, evaluation and examination of crude drugs, including relevant botanical characteristics, morphological features and preliminary phytochemical investigations. Its organised presentation is intended to help students understand laboratory procedures, develop practical skills and connect theoretical knowledge with hands-on learning. An educational resource for B.Pharm students, pharmacy faculty members and learners interested in the practical study of medicinal plants and natural products."
+    "description": "This practical laboratory manual introduces pharmacy students to the fundamental concepts and experimental techniques of Pharmacognosy. Designed with reference to the BP105T practical curriculum, it provides structured guidance for understanding crude drugs, medicinal plants and their pharmaceutical significance. The manual covers practical activities involving the identification, evaluation and examination of crude drugs, including relevant botanical characteristics, morphological features and preliminary phytochemical investigations. Its organised presentation is intended to help students understand laboratory procedures, develop practical skills and connect theoretical knowledge with hands-on learning. An educational resource for B.Pharm students, pharmacy faculty members and learners interested in the practical study of medicinal plants and natural products.",
+    "category": "pharmacy"
   },
   {
     "id": "industrial",
@@ -59,7 +62,8 @@
     "pages": "204",
     "isbn": "978-81-687578-0-6",
     "publisher": "BookBridge Academic Press",
-    "description": "A B.Pharm textbook written for the PCI syllabus BP502T (Industrial Pharmacognosy, Theory). It covers herbal trade and institutions, commercial production and standardization, modern analytical methods, bioactive phytoconstituents, and international regulatory perspectives."
+    "description": "A B.Pharm textbook written for the PCI syllabus BP502T (Industrial Pharmacognosy, Theory). It covers herbal trade and institutions, commercial production and standardization, modern analytical methods, bioactive phytoconstituents, and international regulatory perspectives.",
+    "category": "pharmacy"
   },
   {
     "id": "llp",
@@ -75,7 +79,8 @@
     "pages": "189",
     "isbn": "978-81-687578-3-7",
     "publisher": "BookBridge Academic Press",
-    "description": "Lucid and Laconic Pharmaceutics: A Clear and Concise Approach to Pharmaceutics introduces the fundamental principles of pharmaceutics and their practical relevance to pharmaceutical sciences. Authored by Dr. Md. Mohiuddin, Dr. Md. Aijaz Ahmed, and Mr. P. Mukund, this book is intended for pharmacy students, educators, and readers looking to strengthen their understanding of pharmaceutics and its role in pharmaceutical product quality, safety, and efficacy."
+    "description": "Lucid and Laconic Pharmaceutics: A Clear and Concise Approach to Pharmaceutics introduces the fundamental principles of pharmaceutics and their practical relevance to pharmaceutical sciences. Authored by Dr. Md. Mohiuddin, Dr. Md. Aijaz Ahmed, and Mr. P. Mukund, this book is intended for pharmacy students, educators, and readers looking to strengthen their understanding of pharmaceutics and its role in pharmaceutical product quality, safety, and efficacy.",
+    "category": "pharmacy"
   },
   {
     "id": "nanna",
@@ -95,6 +100,7 @@
     "isbn": "978-93-5891-965-3",
     "publisher": "GAGAN PUBLICATIONS",
     "description": "This is not just a story about a father.\nIt is a story about the man we often fail to understand… until it is too late.\n\nNANNA is a deeply emotional and heartfelt reflection on the silent sacrifices, unspoken love, and quiet strength of a father. Through simple yet powerful moments, this book brings out the feelings we often overlook—the early mornings, the unnoticed efforts, and the love that was always there, even when it was never expressed in words.\n\nIn a world where emotions are rarely spoken, NANNA reminds us of the bond we share with our fathers—one that is strong, pure, and often misunderstood.\n\nThis is not just my story.\nIt is a story that will make you think about your own father.\n\nA touching tribute for anyone who wants to remember, understand, and appreciate the silent hero of their life.",
-    "amazon": "https://www.amazon.in/dp/B0GTDLZXB4?ref=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&ref_=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&social_share=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&bestFormat=true&dplnkId=5acf3c99-550e-4ae4-9b77-d642c715de8a"
+    "amazon": "https://www.amazon.in/dp/B0GTDLZXB4?ref=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&ref_=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&social_share=cm_sw_r_ffobk_cso_cp_mwn_dp_91KD23XHSQRDMQ5BSXC8&bestFormat=true&dplnkId=5acf3c99-550e-4ae4-9b77-d642c715de8a",
+    "category": "literature"
   }
 ]
