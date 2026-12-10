@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const featured = document.getElementById("featured-books");
 
   if (featured) {
-    featured.innerHTML = books.slice(0, 3).map(cardMarkup).join("");
+    featured.innerHTML = books.slice(0, 4).map(cardMarkup).join("");
   }
 
   const all = document.getElementById("all-books");
