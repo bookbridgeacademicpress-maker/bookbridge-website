@@ -242,14 +242,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   const all = document.getElementById("all-books");
   const search = document.getElementById("book-search");
   const count = document.getElementById("book-count");
+  const category = document.getElementById("book-category");
 
   if (all) {
     const render = () => {
       const q = (search?.value || "").toLowerCase().trim();
+      const selectedCategory = category?.value || "all";
 
-      const filtered = books.filter(b =>
-        [b.title, b.authors, b.isbn].join(" ").toLowerCase().includes(q)
-      );
+      const filtered = books.filter(b => {
+        const matchesSearch = [b.title, b.authors, b.isbn]
+          .join(" ")
+          .toLowerCase()
+          .includes(q);
+        const matchesCategory = selectedCategory === "all" || b.category === selectedCategory;
+        return matchesSearch && matchesCategory;
+      });
 
       all.innerHTML = filtered.length
         ? filtered.map(cardMarkup).join("")
@@ -262,6 +269,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     render();
     search?.addEventListener("input", render);
+    category?.addEventListener("change", render);
   }
 
   const detail = document.getElementById("book-detail");
