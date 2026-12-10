@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BookBridge Academic Press — academic publishing, books and author support.">
   <title>BookBridge Academic Press | Advancing Knowledge</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/bookshelf.css">
 
   <style>
     .brand-logo {
@@ -30,248 +34,13 @@
         max-height: 55px;
       }
     }
-
-    /* Homepage rotating banner */
-    .home-slider {
-      position: relative;
-      width: 100%;
-      min-height: 570px;
-      overflow: hidden;
-      background: #101e35;
-      isolation: isolate;
-    }
-
-    .home-slide {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      padding: 75px max(7%, calc((100% - 1200px) / 2));
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.025);
-      transition: opacity 0.8s ease, transform 5s ease, visibility 0.8s;
-      color: #fff;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .home-slide.active {
-      opacity: 1;
-      visibility: visible;
-      transform: scale(1);
-      z-index: 1;
-    }
-
-    .home-slide::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(10, 23, 43, .96) 0%, rgba(10, 23, 43, .84) 48%, rgba(10, 23, 43, .25) 100%);
-      z-index: -1;
-    }
-
-    .slide-one {
-      background-image:
-        linear-gradient(90deg, rgba(10,23,43,.35), rgba(10,23,43,.15)),
-        url("/books/llp/preview-1.jpg");
-    }
-
-    .slide-two {
-      background-image:
-        linear-gradient(90deg, rgba(10,23,43,.35), rgba(10,23,43,.15)),
-        url("/books/ddfsngtas/preview-1.png");
-    }
-
-    .slide-three {
-      background-image:
-        linear-gradient(90deg, rgba(10,23,43,.35), rgba(10,23,43,.15)),
-        url("/books/EGSP/preview-1.jpg");
-    }
-
-    .slide-content {
-      position: relative;
-      z-index: 2;
-      width: min(650px, 100%);
-      padding: 45px 0 65px;
-    }
-
-    .slide-eyebrow {
-      color: #d9bd82;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin: 0 0 22px;
-    }
-
-    .slide-content h1 {
-      color: #fff;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(38px, 5.2vw, 66px);
-      line-height: 1.13;
-      margin: 0 0 22px;
-      font-weight: 600;
-    }
-
-    .slide-content h1 em {
-      color: #d9bd82;
-      font-style: normal;
-    }
-
-    .slide-content > p:not(.slide-eyebrow) {
-      color: rgba(255,255,255,.88);
-      font-size: 16px;
-      line-height: 1.85;
-      max-width: 540px;
-      margin: 0 0 30px;
-    }
-
-    .slide-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .slide-actions .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 25px;
-      background: #d1ad6b;
-      color: #15233a;
-      font-weight: 700;
-      border-radius: 3px;
-      text-decoration: none;
-      transition: background .25s ease, transform .25s ease;
-    }
-
-    .slide-actions .btn:hover {
-      background: #ebd3a3;
-      transform: translateY(-2px);
-    }
-
-    .slide-secondary {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid #d1ad6b;
-      padding-bottom: 5px;
-    }
-
-    .slider-controls {
-      position: absolute;
-      z-index: 5;
-      bottom: 28px;
-      left: max(7%, calc((100% - 1200px) / 2));
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .slider-dot {
-      width: 10px;
-      height: 10px;
-      border: 1px solid #fff;
-      border-radius: 50%;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .slider-dot.active {
-      width: 30px;
-      border-radius: 10px;
-      background: #d1ad6b;
-      border-color: #d1ad6b;
-    }
-
-    .slider-arrow {
-      position: absolute;
-      z-index: 5;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 50%;
-      background: rgba(10,23,43,.4);
-      color: #fff;
-      font-size: 24px;
-      cursor: pointer;
-      transition: background .2s ease;
-    }
-
-    .slider-arrow:hover {
-      background: #d1ad6b;
-      color: #15233a;
-    }
-
-    .slider-prev {
-      left: 22px;
-    }
-
-    .slider-next {
-      right: 22px;
-    }
-
-    @media (max-width: 767px) {
-      .home-slider {
-        min-height: 480px;
-      }
-
-      .home-slide {
-        padding: 35px 9%;
-        background-position: center;
-      }
-
-      .home-slide::before {
-        background: linear-gradient(90deg, rgba(10,23,43,.94), rgba(10,23,43,.65));
-      }
-
-      .slide-content {
-        padding: 35px 0 55px;
-      }
-
-      .slide-content h1 {
-        font-size: clamp(34px, 9vw, 48px);
-      }
-
-      .slide-content > p:not(.slide-eyebrow) {
-        font-size: 14px;
-      }
-
-      .slider-controls {
-        left: 9%;
-        bottom: 20px;
-      }
-
-      .slider-arrow {
-        width: 34px;
-        height: 34px;
-        font-size: 19px;
-      }
-
-      .slider-prev {
-        left: 10px;
-      }
-
-      .slider-next {
-        right: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .home-slide {
-        transition: none;
-      }
-    }
   </style>
 </head>
 
 <body>
 
 <header class="site-header">
+
   <a class="brand" href="/" aria-label="BookBridge Academic Press Home">
     <img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press">
   </a>
@@ -286,59 +55,282 @@
     <a href="/publish.html">Publish With Us</a>
     <a class="nav-cta" href="/contact.html">Contact</a>
   </nav>
+
 </header>
 
 <main>
 
-  <!-- Homepage rotating banner -->
-  <section class="home-slider" aria-label="BookBridge highlights">
+  <!-- BOOKBRIDGE DIGITAL LIBRARY -->
 
-    <div class="home-slide slide-one active">
-      <div class="slide-content">
-        <p class="slide-eyebrow">CONNECTING AUTHORS TO THE WORLD</p>
-        <h1>Advancing Knowledge.<br><em>Publishing Excellence.</em></h1>
-        <p>A publishing partner for authors, educators and institutions—supporting ideas from manuscript to readership.</p>
-        <div class="slide-actions">
-          <a class="btn" href="/publish.html">Discover Our Services</a>
-          <a class="slide-secondary" href="/about.html">About BookBridge ↗</a>
-        </div>
-      </div>
+  <section class="bookshelf-section">
+
+    <div class="bookshelf-heading">
+      <p class="eyebrow">BOOKBRIDGE ACADEMIC PRESS</p>
+
+      <h1>
+        A World of <em>Knowledge</em>
+      </h1>
+
+      <p>
+        Discover books. Explore ideas. Connect knowledge.
+      </p>
     </div>
 
-    <div class="home-slide slide-two">
-      <div class="slide-content">
-        <p class="slide-eyebrow">EXPLORE THE BOOKBRIDGE CATALOGUE</p>
-        <h1>Knowledge begins<br>with <em>the right book.</em></h1>
-        <p>Explore academic books and learning resources created to support students, educators and the wider academic community.</p>
-        <div class="slide-actions">
-          <a class="btn" href="/books.html">Explore Our Books</a>
-          <a class="slide-secondary" href="/books.html">View Catalogue ↗</a>
+
+    <!-- FIRST MOVING BOOKSHELF -->
+
+    <div class="bookshelf-row">
+
+      <div class="bookshelf-track">
+
+        <!-- First set -->
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Lucid and Laconic Pharmaceutics">
+          <img src="/books/llp/preview-1.jpg" alt="Lucid and Laconic Pharmaceutics">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-navy">
+          <small>BOOKBRIDGE</small>
+          <strong>THE ART OF<br>KNOWLEDGE</strong>
+          <small>ACADEMIC COLLECTION</small>
         </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Drug Delivery and Formulation Science">
+          <img src="/books/ddfsngtas/preview-1.png" alt="Drug Delivery and Formulation Science">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-burgundy">
+          <small>RESEARCH SERIES</small>
+          <strong>MODERN<br>SCIENCE</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Industrial Pharmacognosy">
+          <img src="/books/ip/preview-1.jpg" alt="Industrial Pharmacognosy">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-gold">
+          <small>LEARNING SERIES</small>
+          <strong>PATHWAYS<br>TO SUCCESS</strong>
+          <small>ACADEMIC PRESS</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore General and Systemic Pharmacology">
+          <img src="/books/EGSP/preview-1.jpg" alt="Essentials of General and Systemic Pharmacology">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-teal">
+          <small>KNOWLEDGE</small>
+          <strong>BEYOND<br>BOUNDARIES</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore From Plant to Pharmacy">
+          <img src="/books/Front%20page.jpg" alt="From Plant to Pharmacy">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-charcoal">
+          <small>DISCOVERY</small>
+          <strong>THE WORLD<br>OF IDEAS</strong>
+          <small>ACADEMIC COLLECTION</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Lucid and Laconic Pharmaceutics">
+          <img src="/books/llp/preview-1.jpg" alt="Lucid and Laconic Pharmaceutics">
+        </a>
+
+        <!-- Duplicate set for continuous movement -->
+
+        <div class="bookshelf-book decorative-book book-navy" aria-hidden="true">
+          <small>BOOKBRIDGE</small>
+          <strong>THE ART OF<br>KNOWLEDGE</strong>
+          <small>ACADEMIC COLLECTION</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/ddfsngtas/preview-1.png" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-burgundy" aria-hidden="true">
+          <small>RESEARCH SERIES</small>
+          <strong>MODERN<br>SCIENCE</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/ip/preview-1.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-gold" aria-hidden="true">
+          <small>LEARNING SERIES</small>
+          <strong>PATHWAYS<br>TO SUCCESS</strong>
+          <small>ACADEMIC PRESS</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/EGSP/preview-1.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-teal" aria-hidden="true">
+          <small>KNOWLEDGE</small>
+          <strong>BEYOND<br>BOUNDARIES</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/Front%20page.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-charcoal" aria-hidden="true">
+          <small>DISCOVERY</small>
+          <strong>THE WORLD<br>OF IDEAS</strong>
+          <small>ACADEMIC COLLECTION</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/llp/preview-1.jpg" alt="">
+        </a>
+
       </div>
+
     </div>
 
-    <div class="home-slide slide-three">
-      <div class="slide-content">
-        <p class="slide-eyebrow">YOUR IDEA. OUR PUBLISHING SUPPORT.</p>
-        <h1>Every manuscript<br>deserves a <em>next step.</em></h1>
-        <p>From manuscript preparation and book design to publishing guidance, we help authors move their ideas towards publication.</p>
-        <div class="slide-actions">
-          <a class="btn" href="/publish.html">Publish With Us</a>
-          <a class="slide-secondary" href="/contact.html">Talk to Our Team ↗</a>
+    <div class="bookshelf-plank"></div>
+
+
+    <!-- SECOND MOVING BOOKSHELF -->
+
+    <div class="bookshelf-row reverse">
+
+      <div class="bookshelf-track">
+
+        <!-- First set -->
+
+        <div class="bookshelf-book decorative-book book-cream">
+          <small>BOOKBRIDGE</small>
+          <strong>KNOWLEDGE<br>WITHOUT<br>BOUNDARIES</strong>
+          <small>EST. 2026</small>
         </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore NANNA">
+          <img src="/books/nanna/preview-1.jpg" alt="NANNA: A Story of Silent Sacrifices and Unspoken Love">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-teal">
+          <small>INNOVATION</small>
+          <strong>IDEAS THAT<br>INSPIRE</strong>
+          <small>ACADEMIC PRESS</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore From Plant to Pharmacy">
+          <img src="/books/Front%20page.jpg" alt="From Plant to Pharmacy">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-burgundy">
+          <small>EDUCATION</small>
+          <strong>LEARN<br>AND GROW</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Industrial Pharmacognosy">
+          <img src="/books/ip/preview-1.jpg" alt="Industrial Pharmacognosy">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-navy">
+          <small>RESEARCH</small>
+          <strong>EXPLORE<br>THE UNKNOWN</strong>
+          <small>ACADEMIC SERIES</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore Drug Delivery and Formulation Science">
+          <img src="/books/ddfsngtas/preview-1.png" alt="Drug Delivery and Formulation Science">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-gold">
+          <small>INSPIRATION</small>
+          <strong>EVERY PAGE<br>MATTERS</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-label="Explore General and Systemic Pharmacology">
+          <img src="/books/EGSP/preview-1.jpg" alt="Essentials of General and Systemic Pharmacology">
+        </a>
+
+        <!-- Duplicate set -->
+
+        <div class="bookshelf-book decorative-book book-cream" aria-hidden="true">
+          <small>BOOKBRIDGE</small>
+          <strong>KNOWLEDGE<br>WITHOUT<br>BOUNDARIES</strong>
+          <small>EST. 2026</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/nanna/preview-1.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-teal" aria-hidden="true">
+          <small>INNOVATION</small>
+          <strong>IDEAS THAT<br>INSPIRE</strong>
+          <small>ACADEMIC PRESS</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/Front%20page.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-burgundy" aria-hidden="true">
+          <small>EDUCATION</small>
+          <strong>LEARN<br>AND GROW</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/ip/preview-1.jpg" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-navy" aria-hidden="true">
+          <small>RESEARCH</small>
+          <strong>EXPLORE<br>THE UNKNOWN</strong>
+          <small>ACADEMIC SERIES</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/ddfsngtas/preview-1.png" alt="">
+        </a>
+
+        <div class="bookshelf-book decorative-book book-gold" aria-hidden="true">
+          <small>INSPIRATION</small>
+          <strong>EVERY PAGE<br>MATTERS</strong>
+          <small>BOOKBRIDGE</small>
+        </div>
+
+        <a class="bookshelf-book" href="/books.html" aria-hidden="true" tabindex="-1">
+          <img src="/books/EGSP/preview-1.jpg" alt="">
+        </a>
+
       </div>
+
     </div>
 
-    <button class="slider-arrow slider-prev" type="button" aria-label="Previous slide">‹</button>
-    <button class="slider-arrow slider-next" type="button" aria-label="Next slide">›</button>
+    <div class="bookshelf-plank bookshelf-bottom"></div>
 
-    <div class="slider-controls" aria-label="Choose banner slide">
-      <button class="slider-dot active" type="button" aria-label="Slide 1"></button>
-      <button class="slider-dot" type="button" aria-label="Slide 2"></button>
-      <button class="slider-dot" type="button" aria-label="Slide 3"></button>
+
+    <!-- CALL TO ACTION -->
+
+    <div class="bookshelf-actions">
+      <a class="bookshelf-primary" href="/books.html">
+        Explore Our Books
+      </a>
+
+      <a class="bookshelf-secondary" href="/publish.html">
+        Publish With Us
+      </a>
     </div>
 
   </section>
+
+
+  <!-- TRUST STRIP -->
 
   <section class="trust-strip">
     <span>ACADEMIC PUBLISHING SUPPORT</span>
@@ -346,126 +338,121 @@
     <span>AUTHOR-CENTRED SERVICE</span>
   </section>
 
+
+  <!-- INTRODUCTION -->
+
   <section class="section intro-grid">
+
     <div>
       <p class="eyebrow">WHO WE ARE</p>
       <h2>Helping knowledge<br>find its readers.</h2>
     </div>
+
     <div>
-      <p>BookBridge Academic Press supports authors and academic communities through practical publishing services and thoughtfully presented books. Our focus is clear communication, careful production and accessible publishing guidance.</p>
-      <a class="text-link" href="/about.html">Discover BookBridge <span>↗</span></a>
+      <p>
+        BookBridge Academic Press supports authors and academic communities through practical publishing services and thoughtfully presented books. Our focus is clear communication, careful production and accessible publishing guidance.
+      </p>
+
+      <a class="text-link" href="/about.html">
+        Discover BookBridge <span>↗</span>
+      </a>
     </div>
+
   </section>
 
+
+  <!-- FEATURED BOOKS -->
+
   <section class="section featured">
+
     <div class="section-heading">
+
       <div>
         <p class="eyebrow">FROM OUR CATALOGUE</p>
         <h2>Books worth exploring.</h2>
       </div>
-      <a class="text-link" href="/books.html">View all books <span>↗</span></a>
+
+      <a class="text-link" href="/books.html">
+        View all books <span>↗</span>
+      </a>
+
     </div>
+
     <div id="featured-books" class="book-grid"></div>
+
   </section>
 
+
+  <!-- PUBLISHING CALL TO ACTION -->
+
   <section class="cta-band">
+
     <div>
       <p class="eyebrow">YOUR IDEA. OUR PUBLISHING SUPPORT.</p>
       <h2>Have a manuscript ready<br>to take its next step?</h2>
     </div>
-    <a class="btn btn-light" href="/publish.html">Explore publishing support</a>
+
+    <a class="btn btn-light" href="/publish.html">
+      Explore publishing support
+    </a>
+
   </section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer class="footer">
+
   <div>
+
     <a class="brand brand-footer" href="/" aria-label="BookBridge Academic Press Home">
       <img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press">
     </a>
+
     <p>Connecting Authors to the World.</p>
+
   </div>
 
+
   <div>
+
     <b>Explore</b>
+
     <a href="/about.html">About</a>
     <a href="/books.html">Books</a>
     <a href="/publish.html">Publish With Us</a>
     <a href="/insights.html">Insights</a>
+
   </div>
 
+
   <div>
+
     <b>Contact</b>
-    <a href="mailto:bookbridgeacademicpress@gmail.com">bookbridgeacademicpress@gmail.com</a>
-    <a href="https://wa.me/917013807906" target="_blank" rel="noopener">WhatsApp: +91 70138 07906</a>
+
+    <a href="mailto:bookbridgeacademicpress@gmail.com">
+      bookbridgeacademicpress@gmail.com
+    </a>
+
+    <a href="https://wa.me/917013807906" target="_blank" rel="noopener">
+      WhatsApp: +91 70138 07906
+    </a>
+
     <span>Hyderabad, Telangana, India</span>
+
   </div>
+
 
   <div class="copyright">
     © <span data-year></span> BookBridge Academic Press. All rights reserved.
   </div>
+
 </footer>
 
+
 <script src="/assets/main.js"></script>
-
-<script>
-  (function () {
-    const slider = document.querySelector(".home-slider");
-    if (!slider) return;
-
-    const slides = Array.from(slider.querySelectorAll(".home-slide"));
-    const dots = Array.from(slider.querySelectorAll(".slider-dot"));
-    const previous = slider.querySelector(".slider-prev");
-    const next = slider.querySelector(".slider-next");
-
-    let current = 0;
-    let timer;
-
-    function showSlide(index) {
-      current = (index + slides.length) % slides.length;
-
-      slides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === current);
-        slide.setAttribute("aria-hidden", i === current ? "false" : "true");
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === current);
-        dot.setAttribute("aria-current", i === current ? "true" : "false");
-      });
-    }
-
-    function startTimer() {
-      clearInterval(timer);
-      timer = setInterval(() => showSlide(current + 1), 5500);
-    }
-
-    previous.addEventListener("click", () => {
-      showSlide(current - 1);
-      startTimer();
-    });
-
-    next.addEventListener("click", () => {
-      showSlide(current + 1);
-      startTimer();
-    });
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        showSlide(i);
-        startTimer();
-      });
-    });
-
-    slider.addEventListener("mouseenter", () => clearInterval(timer));
-    slider.addEventListener("mouseleave", startTimer);
-    slider.addEventListener("focusin", () => clearInterval(timer));
-    slider.addEventListener("focusout", startTimer);
-
-    showSlide(0);
-    startTimer();
-  })();
-</script>
 
 </body>
 </html>
