@@ -43,7 +43,7 @@ async function loadBooks() {
   }
 }
 
-// Creates the enlarged image viewer.
+// Creates the enlarged image viewer with navigation controls.
 function createLightbox() {
   if (document.getElementById("preview-lightbox")) return;
 
@@ -58,45 +58,90 @@ function createLightbox() {
       max-height: none;
       border: 0;
       padding: 30px;
-      background: rgba(8, 15, 29, 0.94);
+      background: rgba(8, 15, 29, 0.96);
       z-index: 99999;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     #preview-lightbox[open] {
       display: flex;
     }
 
+    #preview-lightbox .lightbox-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
     #preview-lightbox img {
       display: block;
-      max-width: 92vw;
-      max-height: 88vh;
+      max-width: min(82vw, 1100px);
+      max-height: 82vh;
       width: auto;
       height: auto;
       object-fit: contain;
       border-radius: 5px;
       box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    #preview-lightbox .lightbox-close,
+    #preview-lightbox .lightbox-nav {
+      position: fixed;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 50%;
+      background: #f4ead5;
+      color: #10213a;
+      cursor: pointer;
+      z-index: 2;
+      transition: background .2s ease, transform .2s ease;
     }
 
     #preview-lightbox .lightbox-close {
-      position: fixed;
       top: 18px;
       right: 25px;
       width: 44px;
       height: 44px;
-      border: 1px solid rgba(255,255,255,0.6);
-      border-radius: 50%;
-      background: #f4ead5;
-      color: #10213a;
       font-size: 30px;
       line-height: 1;
-      cursor: pointer;
-      z-index: 2;
     }
 
-    #preview-lightbox .lightbox-close:hover {
+    #preview-lightbox .lightbox-nav {
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 32px;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    #preview-lightbox .lightbox-prev { left: 22px; }
+    #preview-lightbox .lightbox-next { right: 22px; }
+
+    #preview-lightbox .lightbox-close:hover,
+    #preview-lightbox .lightbox-nav:hover {
       background: #c9a45c;
+    }
+
+    #preview-lightbox .lightbox-nav:disabled {
+      opacity: .28;
+      cursor: not-allowed;
+    }
+
+    #preview-lightbox .lightbox-counter {
+      color: #f4ead5;
+      font: 500 14px/1.4 Arial, sans-serif;
+      letter-spacing: .08em;
+      text-align: center;
     }
 
     .preview-image {
@@ -109,18 +154,37 @@ function createLightbox() {
     }
 
     @media (max-width: 600px) {
-      #preview-lightbox {
-        padding: 15px;
-      }
+      #preview-lightbox { padding: 60px 12px 22px; }
 
       #preview-lightbox img {
-        max-width: 96vw;
-        max-height: 82vh;
+        max-width: 94vw;
+        max-height: 74vh;
       }
 
       #preview-lightbox .lightbox-close {
-        top: 12px;
-        right: 12px;
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+      }
+
+      #preview-lightbox .lightbox-nav {
+        top: auto;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 28px;
+        transform: none;
+      }
+
+      #preview-lightbox .lightbox-prev { left: 18px; }
+      #preview-lightbox .lightbox-next { right: 18px; }
+
+      #preview-lightbox .lightbox-counter {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
       }
     }
   `;
@@ -128,29 +192,19 @@ function createLightbox() {
 
   const dialog = document.createElement("dialog");
   dialog.id = "preview-lightbox";
-  dialog.setAttribute("aria-label", "Enlarged book preview");
+  dialog.setAttribute("aria-label", "Book preview image viewer");
 
   dialog.innerHTML = `
-    <button class="lightbox-close" type="button"
-      aria-label="Close image viewer">&times;</button>
-    <img src="" alt="Enlarged book preview">
+    <button class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous preview">&#8249;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged book preview">
+      <div class="lightbox-counter" aria-live="polite">1 / 1</div>
+    </div>
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next preview">&#8250;</button>
   `;
 
   document.body.appendChild(dialog);
-
-  const closeButton = dialog.querySelector(".lightbox-close");
-
-  closeButton.addEventListener("click", () => dialog.close());
-
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && dialog.open) {
-      dialog.close();
-    }
-  });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -235,7 +289,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <p class="eyebrow">BOOK DETAILS</p>
             <h1 class="detail-title">${escapeHtml(b.title)}</h1>
             <p class="detail-authors">${escapeHtml(b.authors)}</p>
-            <p class="detail-description">${escapeHtml(b.description).replace(/\n/g, "<br>")}</p>
+            <p class="detail-description">${escapeHtml(b.description).replace(/\\n/g, "<br>")}</p>
 
             <dl class="spec-list">
               ${[
@@ -260,30 +314,87 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       createLightbox();
 
-      // Open the enlarged preview when an image is clicked.
       const lightbox = document.getElementById("preview-lightbox");
       const lightboxImage = lightbox.querySelector("img");
+      const counter = lightbox.querySelector(".lightbox-counter");
+      const previousButton = lightbox.querySelector(".lightbox-prev");
+      const nextButton = lightbox.querySelector(".lightbox-next");
+      const previewImages = Array.from(detail.querySelectorAll(".preview-image"));
+      let activePreviewIndex = 0;
+      let touchStartX = 0;
 
-      detail.addEventListener("click", event => {
-        const preview = event.target.closest(".preview-image");
-        if (!preview) return;
+      const showPreview = index => {
+        if (!previewImages.length) return;
+
+        activePreviewIndex = Math.max(0, Math.min(index, previewImages.length - 1));
+        const preview = previewImages[activePreviewIndex];
 
         lightboxImage.src = preview.src;
         lightboxImage.alt = preview.alt;
-        lightbox.showModal();
+        counter.textContent = `${activePreviewIndex + 1} / ${previewImages.length}`;
+
+        previousButton.disabled = activePreviewIndex === 0;
+        nextButton.disabled = activePreviewIndex === previewImages.length - 1;
+      };
+
+      const openPreview = index => {
+        showPreview(index);
+        if (!lightbox.open) lightbox.showModal();
+      };
+
+      previousButton.addEventListener("click", () => {
+        if (activePreviewIndex > 0) showPreview(activePreviewIndex - 1);
       });
 
-      // Also supports Enter and Space on the keyboard.
+      nextButton.addEventListener("click", () => {
+        if (activePreviewIndex < previewImages.length - 1) showPreview(activePreviewIndex + 1);
+      });
+
+      // Open a preview image when it is clicked.
+      detail.addEventListener("click", event => {
+        const preview = event.target.closest(".preview-image");
+        if (!preview) return;
+        openPreview(previewImages.indexOf(preview));
+      });
+
+      // Also supports Enter and Space on preview thumbnails.
       detail.addEventListener("keydown", event => {
         const preview = event.target.closest(".preview-image");
 
         if (preview && (event.key === "Enter" || event.key === " ")) {
           event.preventDefault();
-          lightboxImage.src = preview.src;
-          lightboxImage.alt = preview.alt;
-          lightbox.showModal();
+          openPreview(previewImages.indexOf(preview));
         }
       });
+
+      // Keyboard navigation while the viewer is open.
+      lightbox.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          if (activePreviewIndex > 0) showPreview(activePreviewIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          if (activePreviewIndex < previewImages.length - 1) showPreview(activePreviewIndex + 1);
+        }
+      });
+
+      // Swipe left/right to change preview on touch screens.
+      lightbox.addEventListener("touchstart", event => {
+        touchStartX = event.changedTouches[0].screenX;
+      }, { passive: true });
+
+      lightbox.addEventListener("touchend", event => {
+        const touchEndX = event.changedTouches[0].screenX;
+        const swipeDistance = touchEndX - touchStartX;
+
+        if (Math.abs(swipeDistance) < 45) return;
+
+        if (swipeDistance < 0 && activePreviewIndex < previewImages.length - 1) {
+          showPreview(activePreviewIndex + 1);
+        } else if (swipeDistance > 0 && activePreviewIndex > 0) {
+          showPreview(activePreviewIndex - 1);
+        }
+      }, { passive: true });
     }
   }
 });
