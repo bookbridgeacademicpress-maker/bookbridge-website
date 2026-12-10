@@ -1007,3 +1007,139 @@ a {
     min-width: 0;
   }
 }
+
+
+/* HOMEPAGE ENHANCEMENTS */
+.featured-intro,
+.services-intro {
+  max-width: 620px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-services {
+  background: #fbf9f4;
+  padding-top: 82px;
+  padding-bottom: 88px;
+}
+
+.home-services .section-heading {
+  align-items: end;
+}
+
+.home-services .section-heading h2 {
+  max-width: 650px;
+}
+
+.home-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 38px;
+}
+
+.home-service-card {
+  position: relative;
+  min-height: 225px;
+  padding: 27px 23px;
+  background: #f1ede4;
+  border: 1px solid #e2dbce;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.home-service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 28px rgba(23, 36, 43, .08);
+}
+
+.home-service-card .service-number {
+  display: inline-block;
+  margin-bottom: 28px;
+  color: #9a8050;
+  font: 600 12px/1 "DM Sans", sans-serif;
+  letter-spacing: .16em;
+}
+
+.home-service-card h3 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font: 600 20px/1.25 "Playfair Display", serif;
+}
+
+.home-service-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(245, 241, 232, .7);
+  color: var(--cream);
+  background: transparent;
+  transition: background .2s ease, color .2s ease;
+}
+
+.btn-outline-light:hover {
+  background: var(--cream);
+  color: var(--navy);
+}
+
+@media (max-width: 1000px) {
+  .home-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .home-services {
+    padding-top: 58px;
+    padding-bottom: 62px;
+  }
+
+  .home-services .section-heading {
+    align-items: flex-start;
+  }
+
+  .home-service-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .home-service-card {
+    min-height: 0;
+    padding: 23px;
+  }
+
+  .home-service-card .service-number {
+    margin-bottom: 17px;
+  }
+
+  .home-cta-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-cta-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-service-card,
+  .btn-outline-light {
+    transition: none;
+  }
+}
