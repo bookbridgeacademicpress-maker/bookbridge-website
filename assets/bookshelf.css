@@ -394,19 +394,3 @@
     transition: none;
   }
 }
-
-
-/* REALISTIC HANDSHAKE HERO GIF */
-.bookshelf-heading { isolation:isolate; }
-.handshake-animation {
-  display:block;
-  width:min(560px,82vw);
-  height:auto;
-  margin:0 auto 2px;
-  object-fit:contain;
-  filter:drop-shadow(0 12px 18px rgba(0,0,0,.22));
-}
-@media(max-width:600px) {
-  .handshake-animation { width:min(430px,94vw); margin-bottom:4px; }
-  .bookshelf-section { padding-top:56px; }
-}
