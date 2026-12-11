@@ -231,44 +231,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     x.textContent = new Date().getFullYear();
   });
 
-  // Handle bookshelf clicks immediately; this animation does not wait for books.json.
-  document.addEventListener("click", event => {
-    const bookLink = event.target.closest(".bookshelf-book[data-book-id]");
-    if (!bookLink || bookLink.getAttribute("aria-hidden") === "true") return;
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-
-    const bookId = bookLink.dataset.bookId;
-    const image = bookLink.querySelector("img");
-    const title = image?.alt || bookLink.getAttribute("aria-label")?.replace(/^Explore /, "") || "Your selected book";
-    let opener = document.getElementById("bookshelf-book-opener");
-    if (!opener) {
-      opener = document.createElement("div");
-      opener.id = "bookshelf-book-opener";
-      opener.className = "book-open-overlay";
-      opener.setAttribute("role", "status");
-      opener.setAttribute("aria-live", "polite");
-      document.body.appendChild(opener);
-    }
-
-    opener.innerHTML = `
-      <div class="book-open-stage">
-        <div class="book-open-object">
-          <div class="book-open-pages"><span></span><span></span><span></span></div>
-          <div class="book-open-cover"><img src="${escapeHtml(image?.currentSrc || image?.src || "")}" alt=""></div>
-        </div>
-        <p class="book-open-title">${escapeHtml(title)}</p>
-        <p class="book-open-caption">Opening your book…</p>
-      </div>`;
-    opener.classList.remove("is-opening");
-    void opener.offsetWidth;
-    opener.classList.add("is-opening");
-    document.body.classList.add("book-opening-active");
-    window.setTimeout(() => {
-      window.location.href = `/book.html?id=${encodeURIComponent(bookId)}`;
-    }, 1450);
-  });
-
   const books = await loadBooks();
 
 
