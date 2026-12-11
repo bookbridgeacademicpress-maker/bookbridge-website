@@ -1279,3 +1279,22 @@ a {
   outline: 3px solid #128C7E;
   outline-offset: 3px;
 }
+
+/* WHATSAPP PROPOSAL SUBMIT BUTTON */
+.proposal-form .proposal-submit {
+  background: #25D366;
+  color: #ffffff;
+  border: 1px solid #25D366;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.proposal-form .proposal-submit:hover {
+  background: #1ebe5d;
+  border-color: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.proposal-form .proposal-submit:focus-visible {
+  outline: 3px solid #128C7E;
+  outline-offset: 3px;
+}
