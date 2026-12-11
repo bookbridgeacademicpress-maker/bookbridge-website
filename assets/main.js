@@ -231,7 +231,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     x.textContent = new Date().getFullYear();
   });
 
-  const books = await loadBooks();
+  const books = (await loadBooks()).filter(book => book.status !== "draft");
 
 
   const featured = document.getElementById("featured-books");
