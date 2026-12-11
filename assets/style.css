@@ -1298,3 +1298,296 @@ a {
   outline: 3px solid #128C7E;
   outline-offset: 3px;
 }
+
+
+/* BOOKBRIDGE MODERN SIGNATURE THEME */
+:root {
+  --navy: #11182d;
+  --navy2: #20264a;
+  --cream: #f4f6fc;
+  --paper: #f7f8fd;
+  --gold: #8b7cf6;
+  --ink: #20263b;
+  --muted: #66708a;
+  --line: #e0e4f0;
+  --bb-violet: #7164e8;
+  --bb-cyan: #35c8d0;
+  --bb-deep: #11182d;
+}
+
+html { background: var(--paper); }
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(113,100,232,.055), transparent 32rem),
+    radial-gradient(ellipse at 92% 42%, rgba(53,200,208,.045), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.site-header {
+  background: rgba(17,24,45,.96);
+  border-bottom: 1px solid rgba(133,125,235,.24);
+  box-shadow: 0 8px 28px rgba(12,18,39,.16);
+  backdrop-filter: blur(14px);
+}
+.nav a {
+  position: relative;
+  transition: color .25s ease, transform .25s ease;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  background: linear-gradient(90deg,var(--bb-violet),var(--bb-cyan));
+  transition: right .28s ease;
+}
+.nav a:hover,
+.nav a.active,
+.nav a[aria-current="page"] { color: #8de5e8; }
+.nav a:hover::after,
+.nav a.active::after,
+.nav a[aria-current="page"]::after { right: 0; }
+.nav .nav-cta {
+  border: 1px solid rgba(141,229,232,.55);
+  border-radius: 5px;
+  background: linear-gradient(110deg,rgba(113,100,232,.2),rgba(53,200,208,.12));
+}
+
+.hero,
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(118deg,#11182d 0%,#242451 52%,#124052 100%);
+}
+.hero::before,
+.page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  right: -10rem;
+  top: -18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(113,100,232,.36),rgba(53,200,208,.08) 48%,transparent 70%);
+  filter: blur(8px);
+  animation: bbGlowDrift 13s ease-in-out infinite alternate;
+}
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 28rem;
+  height: 28rem;
+  left: -15rem;
+  bottom: -21rem;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(53,200,208,.22),transparent 68%);
+  animation: bbGlowDrift 16s ease-in-out infinite alternate-reverse;
+}
+.eyebrow { color: #8de5e8; }
+.hero h1 em,
+.page-hero h1 em { color: #b6adff; }
+.hero-text,
+.page-hero > p:last-child { color: #d0d6e9; }
+
+.btn,
+.btn-gold,
+.btn-light,
+.btn-outline-light,
+.bookshelf-primary,
+.bookshelf-secondary {
+  border-radius: 5px;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.btn:hover,
+.bookshelf-primary:hover,
+.bookshelf-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16,24,52,.2);
+}
+.btn-gold {
+  background: linear-gradient(110deg,#8b7cf6,#4dcbd0);
+  color: #11182d;
+}
+.btn-light {
+  background: #f4f6ff;
+  color: #171d3b;
+}
+.text-link { border-color: var(--bb-violet); }
+.text-link span { color: var(--bb-cyan); }
+
+.trust-strip {
+  background: linear-gradient(90deg,#e9eafd,#e2f5f6,#eeecff);
+  color: #4b5572;
+  border-color: #d9def0;
+}
+.trust-strip span:not(:last-child)::after { background: var(--bb-violet); }
+
+.section h2,
+.section-heading h2,
+.proposal-heading h2 { color: #1a2140; }
+.intro-grid,
+.home-services { background: rgba(255,255,255,.78); }
+.featured { background: linear-gradient(135deg,#eef0fb,#edf8f9); }
+.home-service-card,
+.service-card,
+.about-service,
+.insight-card,
+.proposal-section {
+  background: linear-gradient(145deg,#fff 0%,#f1f3fc 100%);
+  border: 1px solid #dfe3f2;
+  border-radius: 9px;
+  box-shadow: 0 8px 24px rgba(30,39,83,.045);
+}
+.home-service-card:hover,
+.about-service:hover,
+.insight-card:hover,
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(113,100,232,.55);
+  box-shadow: 0 16px 34px rgba(45,52,112,.12);
+}
+.home-service-card .service-number,
+.about-service small,
+.insight-card .insight-number { color: var(--bb-violet); }
+.home-service-card h3,
+.about-service h3,
+.insight-card h3,
+.about-principle h3 { color: #20264a; }
+
+.book-card {
+  background: #fff;
+  border: 1px solid #e0e4f0;
+  border-radius: 9px;
+  box-shadow: 0 7px 22px rgba(27,34,75,.055);
+}
+.book-card:hover {
+  box-shadow: 0 18px 38px rgba(55,59,130,.15);
+}
+.book-cover {
+  background: linear-gradient(145deg,#edf0fb,#e7f7f8);
+  border-color: #e0e5f1;
+}
+.book-card h3 { color: #20264a; }
+.book-price { color: #6258c9; }
+.book-card .details-link {
+  background: linear-gradient(105deg,#242451,#176071);
+  color: #fff;
+  border: 1px solid rgba(115,110,229,.6);
+  border-radius: 5px;
+}
+.book-card .details-link:hover {
+  background: linear-gradient(105deg,#8b7cf6,#43c8d0);
+  color: #11182d;
+}
+
+.search-box,
+.category-filter select,
+.proposal-form,
+.contact-card {
+  border-color: #dce1ef;
+  border-radius: 7px;
+  box-shadow: 0 5px 18px rgba(31,40,85,.04);
+}
+.search-box span,
+.category-filter { color: #6258c9; }
+.proposal-section { background: linear-gradient(145deg,#eef0fb,#e8f7f8); }
+.proposal-form { background: rgba(255,255,255,.88); }
+.proposal-field label,
+.proposal-field legend { color: #252b50; }
+.proposal-field input:not([type="checkbox"]),
+.proposal-field select,
+.proposal-field textarea { border-color: #d8deed; border-radius: 5px; }
+.proposal-field input:focus,
+.proposal-field select:focus,
+.proposal-field textarea:focus,
+.category-filter select:focus-visible { outline-color: var(--bb-violet); }
+.proposal-check-grid input { accent-color: var(--bb-violet); }
+
+.cta-band,
+.about-cta,
+.insights-cta {
+  background: linear-gradient(115deg,#171d3d 0%,#29275d 58%,#135064 100%);
+}
+.cta-band h2 { color: #fff; }
+.footer {
+  background: #0d1428;
+  color: #dce2f4;
+  border-top: 1px solid rgba(115,110,229,.32);
+}
+.footer > div { color: #aeb8d4; }
+.footer > div > b { color: #8de5e8; }
+.copyright { border-color: #303858; }
+
+.about-highlight,
+.insight-note {
+  background: linear-gradient(120deg,#e9eafd,#e1f5f6);
+  border-left-color: var(--bb-violet);
+  border-radius: 0 8px 8px 0;
+}
+.about-highlight blockquote,
+.insight-note h3 { color: #20264a; }
+.about-principle { border-top-color: #cfd5ea; }
+
+.contact-card { background: rgba(255,255,255,.9); }
+.contact-card small { color: var(--bb-violet); }
+
+/* Subtle page entrance and card motion */
+@keyframes bbPageRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bbGlowDrift {
+  from { transform: translate3d(-12px,8px,0) scale(.96); }
+  to { transform: translate3d(16px,-10px,0) scale(1.08); }
+}
+main > .page-hero,
+main > .hero,
+main > .section,
+main > section:not(.bookshelf-section) {
+  animation: bbPageRise .65s ease both;
+}
+main > section:nth-of-type(2) { animation-delay: .06s; }
+main > section:nth-of-type(3) { animation-delay: .12s; }
+main > section:nth-of-type(4) { animation-delay: .18s; }
+.home-service-card,
+.about-service,
+.insight-card,
+.book-card,
+.contact-card {
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.menu-toggle { color: #fff; }
+.nav a:focus-visible,
+.btn:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid var(--bb-cyan);
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .nav {
+    background: #11182d;
+    border-top: 1px solid rgba(141,229,232,.2);
+    box-shadow: 0 16px 25px rgba(10,15,35,.22);
+  }
+  .nav a::after { display: none; }
+  .nav a[aria-current="page"] { color: #8de5e8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
