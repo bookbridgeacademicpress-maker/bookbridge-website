@@ -1649,3 +1649,43 @@ main > section:nth-of-type(4) { animation-delay: .18s; }
 .udyam-number{display:inline-block;color:#596669;font-size:12px;line-height:1.6}
 .udyam-number strong{color:#20264a;letter-spacing:.03em}
 @media(max-width:600px){.udyam-section{padding:30px 16px}.udyam-card{flex-direction:column;gap:14px;text-align:center;padding:23px 18px}}
+
+
+/* UDYAM REGISTRATION BESIDE HEADER BRAND */
+.brand .udyam-header-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding-left: 13px;
+  margin-left: 2px;
+  border-left: 1px solid rgba(141,229,232,.42);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.brand .udyam-header-note strong {
+  color: #8de5e8;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.brand .udyam-header-note small {
+  display: block;
+  color: #f1eee8;
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .brand .brand-logo { width: 142px; max-height: 54px; }
+  .brand .udyam-header-note { padding-left: 8px; gap: 3px; }
+  .brand .udyam-header-note strong { font-size: 9px; }
+  .brand .udyam-header-note small { font-size: 8px; }
+}
+@media (max-width: 380px) {
+  .brand .brand-logo { width: 118px; }
+  .brand .udyam-header-note small { font-size: 7px; }
+}
