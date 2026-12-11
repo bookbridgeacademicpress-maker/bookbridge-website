@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Admin Dashboard | BookBridge Academic Press</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    body { min-height: 100vh; background: #f5f1e8; }
+    .admin-top { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px clamp(20px,6vw,80px); background:#17242b; color:#fff; }
+    .admin-top strong { letter-spacing:.12em; font-size:13px; }
+    .admin-top button { border:1px solid #b79a63; background:transparent; color:#fff; padding:10px 16px; cursor:pointer; }
+    .admin-main { width:min(900px, calc(100% - 40px)); margin:70px auto; }
+    .admin-panel { padding:34px; background:#fbf9f4; border:1px solid #ded9ce; }
+    .admin-panel h1 { margin-top:0; font:600 clamp(32px,5vw,48px)/1.15 "Playfair Display",serif; color:#17242b; }
+    .admin-panel p { color:#687477; }
+    .status { margin-top:24px; padding:16px; background:#f0ece3; border-left:3px solid #b79a63; }
+  </style>
+</head>
+<body>
+  <header class="admin-top">
+    <strong>BOOKBRIDGE · ADMINISTRATION</strong>
+    <button id="logout" type="button">Sign out</button>
+  </header>
+  <main class="admin-main">
+    <section class="admin-panel">
+      <p class="eyebrow">PRIVATE WORKSPACE</p>
+      <h1>Admin Dashboard</h1>
+      <p>You are signed in to the BookBridge administration area.</p>
+      <div class="status">Secure login is in place. The book-management tools will be added here next. Your public catalogue has not been changed.</div>
+    </section>
+  </main>
+  <script>
+    async function requireSession() {
+      try {
+        const response = await fetch("/api/admin-session", { credentials:"same-origin", cache:"no-store" });
+        const data = await response.json();
+        if (!response.ok || !data.authenticated) window.location.replace("/admin/");
+      } catch (_) {
+        window.location.replace("/admin/");
+      }
+    }
+    document.getElementById("logout").addEventListener("click", async () => {
+      try {
+        await fetch("/api/admin-logout", {
+          method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json"}, body:"{}"
+        });
+      } finally {
+        window.location.replace("/admin/");
+      }
+    });
+    requireSession();
+  </script>
+</body>
+</html>
