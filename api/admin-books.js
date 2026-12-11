@@ -67,7 +67,20 @@ module.exports = async function handler(req, res) {
     }
 
     const book = { ...body.book };
-    const existingIndex = currentBooks.findIndex(item => item.id === book.id);
+    const originalId = typeof body.originalId === "string" ? body.originalId : "";
+    let existingIndex = -1;
+
+    if (originalId) {
+      existingIndex = currentBooks.findIndex(item => item.id === originalId);
+      if (existingIndex < 0) {
+        return res.status(404).json({ error: "The original book could not be found. Reload the catalogue and try again." });
+      }
+      if (book.id !== originalId) {
+        return res.status(400).json({ error: "A book ID cannot be changed while editing." });
+      }
+    } else if (currentBooks.some(item => item.id === book.id)) {
+      return res.status(409).json({ error: "That Book ID is already in use. Please choose a different ID." });
+    }
 
     if (body.image) {
       const image = body.image;
