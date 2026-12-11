@@ -107,12 +107,8 @@
           <p>Tell us about your book and the support you are looking for. Our team can review your requirements and contact you about possible next steps.</p>
         </div>
 
-        <form class="proposal-form" id="book-proposal-form"
-          action="https://formsubmit.co/bookbridgeacademicpress@gmail.com"
-          method="POST" enctype="multipart/form-data">
-          <input type="hidden" name="_subject" value="New Book Publishing Proposal - BookBridge Academic Press">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_url" value="https://bookbridge-website-9g9mk7kvu.vercel.app/publish.html">
+        <form class="proposal-form" id="book-proposal-form">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;">
           <div class="proposal-form-grid">
             <div class="proposal-field">
               <label for="author-name">Full name <span>*</span></label>
@@ -208,10 +204,10 @@
             </div>
           </div>
 
-          <p class="proposal-privacy">By submitting this form, you agree that BookBridge Academic Press may use the information and files provided to review your publishing enquiry and contact you about it. Please upload only material you are authorised to share. The combined size of all attachments must not exceed 10 MB. Submission does not guarantee acceptance or publication.</p>
+          <p class="proposal-privacy">By submitting this form, you agree that BookBridge Academic Press may use the information and files provided to review your publishing enquiry and contact you about it. Please upload only material you are authorised to share. The combined size of all attachments must not exceed 2.5 MB. Submission does not guarantee acceptance or publication.</p>
           <label class="proposal-consent"><input type="checkbox" name="consent" value="I agree to be contacted about this publishing proposal." required> I agree to be contacted by BookBridge Academic Press regarding this proposal. <span>*</span></label>
           <button class="btn btn-gold proposal-submit" type="submit">Submit Book Proposal</button>
-          <p class="proposal-status" role="status">Your proposal will be sent to BookBridge Academic Press by email. On your first test submission, FormSubmit will send an activation email to confirm the receiving address.</p>
+          <p class="proposal-status" role="status">Your proposal and any selected attachments will be sent securely to BookBridge Academic Press by email.</p>
         </form>
       </section>
     </div>
@@ -247,5 +243,6 @@
 </footer>
 
 <script src="/assets/main.js"></script>
+<script src="/assets/proposal.js"></script>
 </body>
 </html>
