@@ -3,90 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About BookBridge | BookBridge Academic Press</title>
+  <meta name="description" content="Discover BookBridge Academic Press, our author-centred approach and publishing support for academic and general-interest books.">
+  <title>About Us | BookBridge Academic Press</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
   <style>
-    .brand-logo {
-      display: block;
-      width: 190px;
-      height: auto;
-      max-height: 65px;
-      object-fit: contain;
-    }
-    .brand-footer .brand-logo {
-      width: 190px;
-      max-height: 75px;
-    }
-    @media (max-width: 600px) {
-      .brand-logo {
-        width: 155px;
-        max-height: 55px;
-      }
-    }
+    .about-tagline{margin:20px 0 0;color:#d8c49b;font:italic 20px "Playfair Display",serif}
+    .about-lead{max-width:850px;margin:0 auto 48px;text-align:center}
+    .about-lead p{font-size:17px;line-height:1.95;color:#596669;margin:0 0 18px}
+    .about-section-heading{max-width:720px;margin-bottom:30px}
+    .about-section-heading h2{margin:0 0 14px;font:600 clamp(30px,4vw,43px)/1.15 "Playfair Display",serif;color:var(--navy)}
+    .about-section-heading p{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+    .about-story{background:#fbf9f4}
+    .about-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+    .about-story-grid p{font-size:14px;line-height:2;color:var(--muted);margin:0 0 18px}
+    .about-highlight{padding:34px;background:#eae4d8;border-left:3px solid var(--gold)}
+    .about-highlight span{display:block;color:#8d7449;font-size:10px;font-weight:700;letter-spacing:.18em;margin-bottom:15px}
+    .about-highlight blockquote{margin:0;color:var(--navy);font:500 25px/1.45 "Playfair Display",serif}
+    .about-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .about-service{padding:25px;background:#f0ece3;border:1px solid #e3dccf;min-height:185px}
+    .about-service small{color:#9a8050;font-weight:700;letter-spacing:.15em}
+    .about-service h3{font:600 20px "Playfair Display",serif;color:var(--navy);margin:17px 0 10px}
+    .about-service p{font-size:12px;line-height:1.85;color:var(--muted);margin:0}
+    .about-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+    .about-principle{border-top:1px solid #cfc4b0;padding-top:20px}
+    .about-principle h3{font:600 20px "Playfair Display",serif;color:var(--navy);margin:0 0 10px}
+    .about-principle p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+    .about-cta{background:var(--navy2);color:white;text-align:center;padding:65px 24px}
+    .about-cta h2{color:white;font:600 clamp(30px,4vw,43px)/1.2 "Playfair Display",serif;margin:0 0 14px}
+    .about-cta p{max-width:650px;margin:0 auto 24px;color:#c8d0ce;font-size:14px;line-height:1.8}
+    .about-cta .btn{display:inline-flex}
+    @media(max-width:760px){.about-story-grid{grid-template-columns:1fr;gap:28px}.about-services{grid-template-columns:repeat(2,minmax(0,1fr))}.about-principles{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:520px){.about-services{grid-template-columns:1fr}.about-highlight{padding:25px}.about-highlight blockquote{font-size:22px}.about-lead p{font-size:15px}}
   </style>
 </head>
 <body>
-
 <header class="site-header">
-  <a class="brand" href="/" aria-label="BookBridge Academic Press Home">
-    <img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press">
-  </a>
-
+  <a class="brand" href="/" aria-label="BookBridge Academic Press Home"><img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press"></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-
   <nav class="nav">
-    <a href="/">Home</a>
-    <a href="/about.html">About</a>
-    <a href="/books.html">Books</a>
-    <a href="/insights.html">Insights</a>
-    <a href="/publish.html">Publish With Us</a>
-    <a href="/contact.html">Contact</a>
+    <a href="/">Home</a><a href="/about.html" aria-current="page">About</a><a href="/books.html">Books</a><a href="/insights.html">Insights</a><a href="/publish.html">Publish With Us</a><a href="/contact.html">Contact</a>
   </nav>
 </header>
-
 <main>
   <section class="page-hero">
-    <p class="eyebrow">BOOKBRIDGE ACADEMIC PRESS</p>
-    <h1>About BookBridge</h1>
-    <p>A publishing partner focused on bringing ideas to readers.</p>
+    <p class="eyebrow">GET TO KNOW US</p>
+    <h1>About <em>BookBridge</em></h1>
+    <p>Thoughtful publishing support for ideas that deserve to be shared.</p>
+    <p class="about-tagline">Connecting Authors to the World.</p>
   </section>
 
   <section class="section content-section">
-    <div class="content-copy">
-      <p>BookBridge Academic Press is based in Hyderabad, Telangana, India, and serves authors worldwide. We support academic and general-interest publishing through a practical range of services designed to help authors prepare and present their work.</p>
+    <div class="about-lead">
+      <p>BookBridge Academic Press is an independent publishing initiative based in Hyderabad, Telangana, India, serving authors worldwide. We work across academic and general-interest publishing, helping authors move from a manuscript or early idea towards a well-prepared book.</p>
+      <p>We believe that publishing should feel clear, considered and approachable. Every book begins with an idea and the effort behind it. Our role is to help authors navigate the practical stages of preparing, presenting and bringing that work to readers.</p>
+    </div>
+    <div class="about-section-heading">
+      <p class="eyebrow">OUR PURPOSE</p>
+      <h2>Making the publishing journey clearer.</h2>
+      <p>Good publishing brings together the author's knowledge, careful preparation and a reader-friendly presentation. We aim to make those steps easier to understand and manage.</p>
+    </div>
+    <div class="about-story-grid">
+      <div>
+        <p>From organising manuscript content to refining its presentation, the details matter. Consistent formatting, thoughtful editing, suitable cover design and clear publishing information all contribute to the way a book is experienced.</p>
+        <p>BookBridge brings these practical elements together through author-focused support. We value clear communication, realistic guidance and attention to the individual needs of each project.</p>
+        <p>Whether the work is an academic textbook, a learning resource or a general-interest title, we want authors to feel informed about the choices involved at each stage.</p>
+      </div>
+      <aside class="about-highlight">
+        <span>OUR BRAND PROMISE</span>
+        <blockquote>Connecting Authors to the World.</blockquote>
+      </aside>
     </div>
   </section>
+
+  <section class="section about-story">
+    <div class="about-section-heading">
+      <p class="eyebrow">HOW WE CAN HELP</p>
+      <h2>Publishing support, step by step.</h2>
+      <p>Support can be shaped around the needs and readiness of each manuscript. The services below cover key parts of the book preparation and publishing process.</p>
+    </div>
+    <div class="about-services">
+      <article class="about-service"><small>01 / PREPARATION</small><h3>Manuscript Formatting</h3><p>Organising text, headings, tables and other manuscript elements into a consistent, reader-friendly structure.</p></article>
+      <article class="about-service"><small>02 / REFINEMENT</small><h3>Editing &amp; Proofreading</h3><p>Language and presentation review to improve clarity, consistency and readability while respecting the author's work.</p></article>
+      <article class="about-service"><small>03 / DESIGN</small><h3>Cover &amp; Interior Design</h3><p>Cover concepts and interior layouts that help a book look considered, professional and appropriate for its subject.</p></article>
+      <article class="about-service"><small>04 / PUBLISHING</small><h3>ISBN Assistance</h3><p>Practical guidance on ISBN-related steps and the information authors may need to prepare for publishing.</p></article>
+      <article class="about-service"><small>05 / PRODUCTION</small><h3>Publishing Setup &amp; POD</h3><p>Support with publishing preparation and exploring suitable print-on-demand options for a project.</p></article>
+      <article class="about-service"><small>06 / REACH</small><h3>Distribution &amp; Promotion</h3><p>Guidance on presenting book information and exploring ways to make a published title easier for readers to discover.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="about-section-heading">
+      <p class="eyebrow">WHAT GUIDES OUR WORK</p>
+      <h2>A considered approach to every project.</h2>
+    </div>
+    <div class="about-principles">
+      <article class="about-principle"><h3>Author-centred communication</h3><p>We aim to explain processes in straightforward language, listen to project requirements and keep authors informed about the work involved.</p></article>
+      <article class="about-principle"><h3>Care in presentation</h3><p>We pay attention to the details that shape a book's readability, consistency and overall presentation.</p></article>
+      <article class="about-principle"><h3>Practical guidance</h3><p>We focus on useful next steps and transparent discussions, so authors can make informed decisions about their publishing projects.</p></article>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <p class="eyebrow">YOUR IDEA CAN TAKE THE NEXT STEP</p>
+    <h2>Have a manuscript in mind?</h2>
+    <p>Tell us about your book and what kind of support you are looking for. We would be glad to learn more about your project.</p>
+    <a class="btn btn-light" href="/publish.html">Explore Publishing With Us</a>
+  </section>
 </main>
-
 <footer class="footer">
-  <div>
-    <a class="brand brand-footer" href="/" aria-label="BookBridge Academic Press Home">
-      <img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press">
-    </a>
-    <p>Connecting Authors to the World.</p>
-  </div>
-
-  <div>
-    <b>Explore</b>
-    <a href="/about.html">About</a>
-    <a href="/books.html">Books</a>
-    <a href="/publish.html">Publish With Us</a>
-    <a href="/insights.html">Insights</a>
-  </div>
-
-  <div>
-    <b>Contact</b>
-    <a href="mailto:bookbridgeacademicpress@gmail.com">bookbridgeacademicpress@gmail.com</a>
-    <a href="https://wa.me/917013807906" target="_blank" rel="noopener">WhatsApp: +91 70138 07906</a>
-    <span>Hyderabad, Telangana, India</span>
-  </div>
-
-  <div class="copyright">
-    © <span data-year></span> BookBridge Academic Press. All rights reserved.
-  </div>
+  <div><a class="brand brand-footer" href="/" aria-label="BookBridge Academic Press Home"><img class="brand-logo" src="/logo.png" alt="BookBridge Academic Press"></a><p>Connecting Authors to the World.</p></div>
+  <div><b>Explore</b><a href="/about.html">About</a><a href="/books.html">Books</a><a href="/publish.html">Publish With Us</a><a href="/insights.html">Insights</a></div>
+  <div><b>Contact</b><a href="mailto:bookbridgeacademicpress@gmail.com">bookbridgeacademicpress@gmail.com</a><a href="https://wa.me/917013807906" target="_blank" rel="noopener">WhatsApp: +91 70138 07906</a><span>Hyderabad, Telangana, India</span></div>
+  <div class="copyright">© <span data-year></span> BookBridge Academic Press. All rights reserved.</div>
 </footer>
-
 <script src="/assets/main.js"></script>
 </body>
 </html>
