@@ -1260,3 +1260,22 @@ a {
   .proposal-form-grid,
   .proposal-check-grid { grid-template-columns: 1fr; }
 }
+
+/* WHATSAPP CONTACT BUTTON */
+.contact-actions .contact-whatsapp {
+  background: #25D366;
+  color: #ffffff;
+  border: 1px solid #25D366;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.contact-actions .contact-whatsapp:hover {
+  background: #1ebe5d;
+  border-color: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.contact-actions .contact-whatsapp:focus-visible {
+  outline: 3px solid #128C7E;
+  outline-offset: 3px;
+}
