@@ -1625,3 +1625,15 @@ main > section:nth-of-type(4) { animation-delay: .18s; }
   outline: 3px solid #128C7E;
   outline-offset: 3px;
 }
+
+
+/* HOMEPAGE SECTION LABEL CONTRAST */
+.intro-grid > div > .eyebrow,
+.featured .section-heading .eyebrow,
+.home-services .section-heading .eyebrow {
+  color: #20264a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  opacity: 1;
+}
