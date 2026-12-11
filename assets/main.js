@@ -233,6 +233,61 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const books = await loadBooks();
 
+
+  // Interactive bookshelf: pull a selected title forward, open its cover, then show its detail page.
+  const shelfBooks = document.querySelectorAll(".bookshelf-book[href]:not([aria-hidden='true'])");
+  shelfBooks.forEach(bookLink => {
+    const image = bookLink.querySelector("img");
+    if (!image) return;
+
+    const alt = (image.alt || bookLink.getAttribute("aria-label") || "").toLowerCase();
+    const book = books.find(item => {
+      const title = item.title.toLowerCase();
+      if (alt.includes("nanna")) return item.id === "nanna";
+      if (alt.includes("lucid")) return item.id === "llp";
+      if (alt.includes("drug delivery")) return item.id === "ddfs";
+      if (alt.includes("industrial pharmacognosy")) return item.id === "industrial";
+      if (alt.includes("general and systemic pharmacology")) return item.id === "egsp";
+      if (alt.includes("from plant to pharmacy")) return item.id === "plant";
+      return title.includes(alt) || alt.includes(title);
+    });
+    if (!book) return;
+
+    bookLink.href = `/book.html?id=${encodeURIComponent(book.id)}`;
+    bookLink.setAttribute("aria-label", `Open ${book.title}`);
+    bookLink.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      let opener = document.getElementById("bookshelf-book-opener");
+      if (!opener) {
+        opener = document.createElement("div");
+        opener.id = "bookshelf-book-opener";
+        opener.className = "book-open-overlay";
+        opener.setAttribute("role", "status");
+        opener.setAttribute("aria-live", "polite");
+        document.body.appendChild(opener);
+      }
+
+      opener.innerHTML = `
+        <div class="book-open-stage">
+          <div class="book-open-object">
+            <div class="book-open-pages"><span></span><span></span><span></span></div>
+            <div class="book-open-cover"><img src="${escapeHtml(image.currentSrc || image.src)}" alt=""></div>
+          </div>
+          <p class="book-open-title">${escapeHtml(book.title)}</p>
+          <p class="book-open-caption">Opening your book…</p>
+        </div>`;
+      opener.classList.remove("is-opening");
+      void opener.offsetWidth;
+      opener.classList.add("is-opening");
+      document.body.classList.add("book-opening-active");
+      window.setTimeout(() => {
+        window.location.href = `/book.html?id=${encodeURIComponent(book.id)}`;
+      }, 1450);
+    });
+  });
+
   const featured = document.getElementById("featured-books");
 
   if (featured) {
