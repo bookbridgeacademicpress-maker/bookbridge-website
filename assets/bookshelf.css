@@ -442,10 +442,29 @@
   border-radius:3px 5px 5px 3px;
   transform-origin:left center;
   transform:rotateY(0deg);
-  backface-visibility:visible;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
   box-shadow:inset 5px 0 8px rgba(0,0,0,.25);
 }
-.book-open-cover img { width:100%; height:100%; display:block; object-fit:cover; }
+.book-open-cover::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  border-radius:inherit;
+  background:
+    linear-gradient(90deg,rgba(145,128,94,.18),transparent 9%,transparent 91%,rgba(145,128,94,.12)),
+    linear-gradient(180deg,#fffdf5,#f1ecdf);
+  transform:rotateY(180deg) translateZ(1px);
+  backface-visibility:hidden;
+}
+.book-open-cover img {
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  backface-visibility:hidden;
+}
 .book-open-title {
   max-width:min(80vw,520px);
   margin:28px 0 5px;
