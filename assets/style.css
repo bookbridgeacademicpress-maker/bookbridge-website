@@ -699,6 +699,23 @@ a {
   overflow-wrap: anywhere;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contact-whatsapp {
+  gap: 9px;
+}
+
+.contact-whatsapp svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+
 /* CALL TO ACTION */
 
 .cta-band {
