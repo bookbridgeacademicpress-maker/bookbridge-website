@@ -284,8 +284,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
       // Give each catalogue detail URL its own search metadata and Book structured data.
       const pageUrl = `https://www.bookbridgeap.com/book.html?id=${encodeURIComponent(b.id)}`;
-      const cleanDescription = String(b.description || `Explore ${b.title} from ${b.publisher || "BookBridge Academic Press"}.`)
-        .replace(/\\s+/g, " ")
+      const sourceDescription = String(b.description || "");
+      const cleanDescription = (sourceDescription.includes("Add or replace this description")
+        ? `Explore ${b.title}, a pharmacy learning resource published by ${b.publisher || "BookBridge Academic Press"}.`
+        : sourceDescription || `Explore ${b.title} from ${b.publisher || "BookBridge Academic Press"}.`)
+        .replace(/\s+/g, " ")
         .trim()
         .slice(0, 300);
       const setMeta = (name, content, attribute = "name") => {
