@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.bookbridgeap.com/</loc>
-  </url>
-  <url>
-    <loc>https://www.bookbridgeap.com/about.html</loc>
-  </url>
-  <url>
-    <loc>https://www.bookbridgeap.com/books.html</loc>
-  </url>
-  <url>
-    <loc>https://www.bookbridgeap.com/publish.html</loc>
-  </url>
-  <url>
-    <loc>https://www.bookbridgeap.com/contact.html</loc>
-  </url>
+  <url><loc>https://www.bookbridgeap.com/</loc></url>
+  <url><loc>https://www.bookbridgeap.com/about.html</loc></url>
+  <url><loc>https://www.bookbridgeap.com/books.html</loc></url>
+  <url><loc>https://www.bookbridgeap.com/publish.html</loc></url>
+  <url><loc>https://www.bookbridgeap.com/contact.html</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=egsp</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=ddfs</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=plant</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=industrial</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=llp</loc></url>
+  <url><loc>https://www.bookbridgeap.com/book.html?id=nanna</loc></url>
 </urlset>
