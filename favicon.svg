@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#17242b"/>
+  <path d="M10 15h44v34H10z" fill="none" stroke="#b79a63" stroke-width="2"/>
+  <path d="M32 21c-6-4-12-4-18-2v23c6-2 12-2 18 2 6-4 12-4 18-2V19c-6-2-12-2-18 2Z" fill="none" stroke="#f5f1e8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 21v23" stroke="#b79a63" stroke-width="2"/>
+  <text x="32" y="58" font-family="Georgia,serif" font-size="7" text-anchor="middle" fill="#f5f1e8">BB</text>
+</svg>
