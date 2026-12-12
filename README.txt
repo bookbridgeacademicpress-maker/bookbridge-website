@@ -21,7 +21,7 @@ Copy your original image files from your computer into the paths below. File nam
 
 NANNA cover is currently set to its Amazon image URL in books.json. If you have a local cover file, upload it to books/nanna/cover.jpg and change the "cover" value for NANNA in books.json to "/books/nanna/cover.jpg".
 
-The Essentials of General and Systemic Pharmacology description was not supplied in the catalogue information. The current text is a clearly marked neutral placeholder; replace it with the approved description before publishing.
+The Essentials of General and Systemic Pharmacology catalogue entry uses a concise factual summary based on the book title. Update it if a publisher-approved full description becomes available.
 
 HOW TO UPLOAD
 Upload/replace all files in the root of your GitHub repository. Upload the assets folder and books folder with their contents, not just the folder names. Keep the folder structure. Commit the changes to the main branch; Vercel should redeploy automatically.
