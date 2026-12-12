@@ -27,7 +27,7 @@ function cardMarkup(book) {
       <span>${escapeHtml(book.pages)} pages</span>
       <span class="book-price">${escapeHtml(book.price)}</span>
     </div>
-    <a class="details-link" href="/book.html?id=${encodeURIComponent(book.id)}">
+    <a class="details-link" href="/books/${encodeURIComponent(book.id)}/">
       VIEW BOOK DETAILS ↗
     </a>
   </article>`;
@@ -286,14 +286,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   const detail = document.getElementById("book-detail");
 
   if (detail) {
-    const id = new URLSearchParams(location.search).get("id");
+    const id = detail.dataset.bookId || new URLSearchParams(location.search).get("id");
     const b = books.find(x => x.id === id);
 
     if (!b) {
       detail.innerHTML = '<div class="empty-state">Book not found. <a href="/books.html">Return to the catalogue.</a></div>';
     } else {
       // Give each catalogue detail URL its own search metadata and Book structured data.
-      const pageUrl = `https://www.bookbridgeap.com/book.html?id=${encodeURIComponent(b.id)}`;
+      const pageUrl = `https://www.bookbridgeap.com/books/${encodeURIComponent(b.id)}/`;
       const sourceDescription = String(b.description || "");
       const cleanDescription = (sourceDescription.includes("Add or replace this description")
         ? `Explore ${b.title}, a pharmacy learning resource published by ${b.publisher || "BookBridge Academic Press"}.`
