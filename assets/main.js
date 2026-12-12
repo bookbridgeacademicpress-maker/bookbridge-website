@@ -282,6 +282,67 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!b) {
       detail.innerHTML = '<div class="empty-state">Book not found. <a href="/books.html">Return to the catalogue.</a></div>';
     } else {
+      // Give each catalogue detail URL its own search metadata and Book structured data.
+      const pageUrl = `https://www.bookbridgeap.com/book.html?id=${encodeURIComponent(b.id)}`;
+      const sourceDescription = String(b.description || "");
+      const cleanDescription = (sourceDescription.includes("Add or replace this description")
+        ? `Explore ${b.title}, a pharmacy learning resource published by ${b.publisher || "BookBridge Academic Press"}.`
+        : sourceDescription || `Explore ${b.title} from ${b.publisher || "BookBridge Academic Press"}.`)
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 300);
+      const setMeta = (name, content, attribute = "name") => {
+        let element = document.head.querySelector(`meta[${attribute}="${name}"]`);
+        if (!element) {
+          element = document.createElement("meta");
+          element.setAttribute(attribute, name);
+          document.head.appendChild(element);
+        }
+        element.setAttribute("content", content);
+      };
+
+      document.title = `${b.title} | BookBridge Academic Press`;
+      setMeta("description", cleanDescription);
+      setMeta("og:type", "book", "property");
+      setMeta("og:title", document.title, "property");
+      setMeta("og:description", cleanDescription, "property");
+      setMeta("og:url", pageUrl, "property");
+      setMeta("og:image", new URL(b.cover, location.origin).href, "property");
+      setMeta("twitter:card", "summary_large_image");
+      setMeta("twitter:title", document.title);
+      setMeta("twitter:description", cleanDescription);
+
+      let canonical = document.head.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+      }
+      canonical.href = pageUrl;
+
+      const bookSchema = {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": b.title,
+        "author": b.authors,
+        "publisher": { "@type": "Organization", "name": b.publisher || "BookBridge Academic Press" },
+        "inLanguage": b.language || "English",
+        "numberOfPages": b.pages ? Number.parseInt(b.pages, 10) : undefined,
+        "isbn": b.isbn || undefined,
+        "image": new URL(b.cover, location.origin).href,
+        "description": cleanDescription,
+        "url": pageUrl
+      };
+      Object.keys(bookSchema).forEach(key => bookSchema[key] === undefined && delete bookSchema[key]);
+      let schemaScript = document.getElementById("book-structured-data");
+      if (!schemaScript) {
+        schemaScript = document.createElement("script");
+        schemaScript.id = "book-structured-data";
+        schemaScript.type = "application/ld+json";
+        document.head.appendChild(schemaScript);
+      }
+      schemaScript.textContent = JSON.stringify(bookSchema);
+
       const previews = (b.previews || []).map(src =>
         `<img class="preview-image"
           src="${escapeHtml(src)}"
