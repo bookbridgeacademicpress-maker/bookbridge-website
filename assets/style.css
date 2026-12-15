@@ -1776,3 +1776,55 @@ main > section:nth-of-type(4) { animation-delay: .18s; }
   .intro-visual-note { right:3px; bottom:4px; padding:11px 13px; }
   .intro-visual-note strong { font-size:16px; }
 }
+
+
+/* HOMEPAGE AUDIENCE DISCOVERY SECTION */
+.audience-section {
+  background: linear-gradient(135deg,#eef0fb 0%,#edf8f9 52%,#f5f2fb 100%);
+  padding-top: 82px;
+  padding-bottom: 88px;
+}
+.audience-heading { max-width:760px; margin:0 auto 38px; text-align:center; }
+.audience-heading .eyebrow { margin:0 0 12px; font-weight:800; letter-spacing:.18em; }
+.audience-heading h2 { margin:0; font:600 clamp(32px,4vw,47px)/1.15 "Playfair Display",serif; }
+.audience-heading > p:last-child { margin:15px auto 0; color:var(--muted); font-size:14px; line-height:1.8; max-width:600px; }
+.audience-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; }
+.audience-card {
+  position:relative; min-height:340px; overflow:hidden; display:flex; align-items:stretch;
+  padding:32px; border:1px solid rgba(74,82,130,.13); border-radius:12px;
+  background:linear-gradient(135deg,#fff 0%,#f0f2fc 100%);
+  box-shadow:0 12px 32px rgba(31,40,85,.07);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.audience-card:hover { transform:translateY(-6px); box-shadow:0 20px 42px rgba(31,40,85,.13); border-color:rgba(113,100,232,.45); }
+.audience-card-copy { position:relative; z-index:2; width:65%; align-self:center; }
+.audience-kicker { display:block; margin-bottom:14px; color:#6258c9; font-size:9px; font-weight:800; letter-spacing:.14em; line-height:1.6; }
+.audience-card h3 { max-width:390px; margin:0 0 12px; color:#20264a; font:600 clamp(24px,2.6vw,34px)/1.15 "Playfair Display",serif; }
+.audience-card p { max-width:370px; margin:0; color:#66708a; font-size:13px; line-height:1.8; }
+.audience-link { display:inline-flex; align-items:center; gap:12px; margin-top:22px; color:#272b58; font-size:11px; font-weight:800; letter-spacing:.04em; }
+.audience-link b { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#e2e5fa; color:#6258c9; font-size:16px; transition:transform .25s ease; }
+.audience-card:hover .audience-link b { transform:translate(3px,-3px); }
+.audience-covers { position:absolute; right:10px; top:50%; width:42%; height:88%; transform:translateY(-50%); }
+.audience-covers img { position:absolute; display:block; object-fit:cover; background:#fff; border:5px solid #fff; box-shadow:0 15px 32px rgba(25,31,63,.2); }
+.audience-covers-academic img:nth-child(1) { width:43%; height:76%; left:2%; top:14%; transform:rotate(-11deg); }
+.audience-covers-academic img:nth-child(2) { width:43%; height:82%; left:30%; top:3%; transform:rotate(2deg); z-index:2; }
+.audience-covers-academic img:nth-child(3) { width:40%; height:74%; right:0; top:18%; transform:rotate(11deg); }
+.audience-covers-literature { width:43%; right:8%; }
+.audience-covers-literature img { width:61%; height:88%; right:12%; top:6%; transform:rotate(5deg); }
+@media(max-width:850px) {
+ .audience-grid { grid-template-columns:1fr; }
+ .audience-card { min-height:315px; }
+ .audience-card-copy { width:62%; }
+}
+@media(max-width:560px) {
+ .audience-section { padding-top:58px; padding-bottom:62px; }
+ .audience-heading { text-align:left; margin-bottom:25px; }
+ .audience-grid { gap:14px; }
+ .audience-card { min-height:365px; padding:23px; align-items:flex-start; }
+ .audience-card-copy { width:100%; align-self:flex-start; }
+ .audience-card h3 { max-width:300px; font-size:27px; }
+ .audience-card p { max-width:310px; }
+ .audience-covers { top:auto; bottom:-22px; right:0; width:68%; height:54%; transform:none; }
+ .audience-covers-literature { width:55%; height:58%; right:2%; }
+ .audience-covers-literature img { height:94%; width:58%; }
+}
