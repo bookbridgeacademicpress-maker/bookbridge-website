@@ -2,7 +2,7 @@ const { getCookie, verifySession, isSameOrigin } = require("../lib/admin-auth");
 const { readBooks, writeFile } = require("../lib/admin-github");
 
 module.exports.config = {
-  api: { bodyParser: { sizeLimit: "4mb" } }
+  api: { bodyParser: { sizeLimit: "10mb" } }
 };
 
 function sendError(res, error) {
@@ -104,6 +104,38 @@ module.exports = async function handler(req, res) {
       const imagePath = "books/covers/" + book.id + "-" + Date.now() + "." + extension;
       await writeFile(imagePath, bytes, "Upload cover for " + book.id);
       book.cover = "/" + imagePath;
+    }
+
+    if (body.previewImages !== undefined) {
+      if (!Array.isArray(body.previewImages) || body.previewImages.length > 5) {
+        return res.status(400).json({ error: "Choose no more than 5 preview images at a time." });
+      }
+      const allowedPreviewTypes = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+      };
+      const uploadedPaths = [];
+      for (let index = 0; index < body.previewImages.length; index++) {
+        const preview = body.previewImages[index];
+        if (!preview || !allowedPreviewTypes[preview.type] || typeof preview.data !== "string") {
+          return res.status(400).json({ error: "Preview images must be JPG, PNG or WebP files." });
+        }
+        const match = preview.data.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/);
+        if (!match || match[2].length > 1400000) {
+          return res.status(400).json({ error: "Each preview image must be smaller than 1 MB." });
+        }
+        const bytes = Buffer.from(match[2], "base64");
+        if (!bytes.length || bytes.length > 1024 * 1024) {
+          return res.status(400).json({ error: "Each preview image must be smaller than 1 MB." });
+        }
+        const extension = allowedPreviewTypes[preview.type];
+        const imagePath = "books/previews/" + book.id + "-" + Date.now() + "-" + (index + 1) + "." + extension;
+        await writeFile(imagePath, bytes, "Upload preview image for " + book.id);
+        uploadedPaths.push("/" + imagePath);
+      }
+      const existingPaths = Array.isArray(book.previews) ? book.previews : [];
+      book.previews = [...existingPaths, ...uploadedPaths];
     }
 
     if (!book.cover || typeof book.cover !== "string") {
