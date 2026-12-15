@@ -83,7 +83,8 @@
     "isbn": "978-81-687578-3-7",
     "publisher": "BookBridge Academic Press",
     "description": "Lucid and Laconic Pharmaceutics: A Clear and Concise Approach to Pharmaceutics introduces the fundamental principles of pharmaceutics and their practical relevance to pharmaceutical sciences. Authored by Dr. Md. Mohiuddin, Dr. Md. Aijaz Ahmed, and Mr. P. Mukund, this book is intended for pharmacy students, educators, and readers looking to strengthen their understanding of pharmaceutics and its role in pharmaceutical product quality, safety, and efficacy.",
-    "category": "pharmacy"
+    "category": "pharmacy",
+    "status": "published"
   },
   {
     "id": "nanna",
