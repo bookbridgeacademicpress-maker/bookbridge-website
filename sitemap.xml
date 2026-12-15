@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.bookbridgeap.com/</loc></url>
-  <url><loc>https://www.bookbridgeap.com/about.html</loc></url>
-  <url><loc>https://www.bookbridgeap.com/books.html</loc></url>
-  <url><loc>https://www.bookbridgeap.com/publish.html</loc></url>
-  <url><loc>https://www.bookbridgeap.com/contact.html</loc></url>
+  <url><loc>https://www.bookbridgeap.com/about</loc></url>
+  <url><loc>https://www.bookbridgeap.com/books</loc></url>
+  <url><loc>https://www.bookbridgeap.com/publish</loc></url>
+  <url><loc>https://www.bookbridgeap.com/contact</loc></url>
   <url><loc>https://www.bookbridgeap.com/books/egsp/</loc></url>
   <url><loc>https://www.bookbridgeap.com/books/ddfs/</loc></url>
   <url><loc>https://www.bookbridgeap.com/books/plant/</loc></url>
