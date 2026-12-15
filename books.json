@@ -39,14 +39,17 @@
     "authors": "Dr. Cevella Saritha, Mr. T.K. ShivaramaKrishna, Dr. M. Krishna Priya, K. Sumalatha",
     "published": "December 2026",
     "cover": "/books/Front%20page.jpg",
-    "previews": [],
+    "previews": [
+      "/books/previews/plant-1797357600148-1.jpg"
+    ],
     "price": "₹580",
     "language": "English",
     "pages": "145",
     "isbn": "978-81-687578-6-8",
     "publisher": "BookBridge Academic Press",
     "description": "This practical laboratory manual introduces pharmacy students to the fundamental concepts and experimental techniques of Pharmacognosy. Designed with reference to the BP105T practical curriculum, it provides structured guidance for understanding crude drugs, medicinal plants and their pharmaceutical significance. The manual covers practical activities involving the identification, evaluation and examination of crude drugs, including relevant botanical characteristics, morphological features and preliminary phytochemical investigations. Its organised presentation is intended to help students understand laboratory procedures, develop practical skills and connect theoretical knowledge with hands-on learning. An educational resource for B.Pharm students, pharmacy faculty members and learners interested in the practical study of medicinal plants and natural products.",
-    "category": "pharmacy"
+    "category": "pharmacy",
+    "status": "published"
   },
   {
     "id": "industrial",
