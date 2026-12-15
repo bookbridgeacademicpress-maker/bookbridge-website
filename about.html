@@ -84,6 +84,38 @@
     .about-cta .btn{display:inline-flex}
     @media(max-width:760px){.about-story-grid{grid-template-columns:1fr;gap:28px}.about-services{grid-template-columns:repeat(2,minmax(0,1fr))}.about-principles{grid-template-columns:1fr;gap:22px}}
     @media(max-width:520px){.about-services{grid-template-columns:1fr}.about-highlight{padding:25px}.about-highlight blockquote{font-size:22px}.about-lead p{font-size:15px}}
+ 
+    /* About page visual refresh */
+    .about-hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;min-height:510px;padding-top:72px;padding-bottom:72px;overflow:hidden}
+    .about-hero-copy{position:relative;z-index:2;max-width:650px}
+    .about-hero-copy h1{font:600 clamp(43px,5.5vw,70px)/1.08 "Playfair Display",serif;letter-spacing:-.03em;color:#fff;margin:0}
+    .about-hero-copy h1 em{color:#d1b783;font-weight:500}
+    .about-hero-copy>p:not(.eyebrow):not(.about-tagline){max-width:520px;color:#c8d0ce;font-size:16px;line-height:1.8;margin:22px 0}
+    .about-hero-link{margin-top:12px}
+    .about-hero-art{position:relative;min-height:380px;max-width:520px;width:100%;justify-self:center;border:1px solid rgba(215,183,124,.3);background:radial-gradient(ellipse at 50% 45%,#354955,#1b2d37 68%,#17242b);display:flex;align-items:center;justify-content:center}
+    .about-hero-book{position:absolute;width:37%;height:76%;padding:8px;background:#f7f3e9;box-shadow:0 24px 38px rgba(0,0,0,.32);transition:transform .35s ease}
+    .about-hero-book img{display:block;width:100%;height:100%;object-fit:contain}
+    .about-hero-book-one{left:12%;top:15%;transform:rotate(-10deg)}
+    .about-hero-book-two{left:32%;top:8%;z-index:2;transform:rotate(1deg)}
+    .about-hero-book-three{right:8%;top:17%;transform:rotate(10deg)}
+    .about-hero-art:hover .about-hero-book-one{transform:translateY(-7px) rotate(-13deg)}
+    .about-hero-art:hover .about-hero-book-two{transform:translateY(-12px) rotate(0)}
+    .about-hero-art:hover .about-hero-book-three{transform:translateY(-6px) rotate(13deg)}
+    .about-art-caption{position:absolute;bottom:17px;left:20px;right:20px;text-align:center;color:#d8c49b;font-size:9px;font-weight:700;letter-spacing:.2em}
+    .about-lead{display:grid;grid-template-columns:1.4fr .8fr;gap:55px;align-items:center;max-width:1120px;margin:0 auto 58px;text-align:left}
+    .about-lead-copy h2{font:600 clamp(34px,4vw,48px)/1.12 "Playfair Display",serif;color:var(--navy);margin:0 0 20px}
+    .about-lead-copy p:not(.eyebrow){font-size:15px;line-height:1.9;color:#596669;margin:0 0 16px}
+    .about-lead-copy .eyebrow{margin-bottom:14px}
+    .about-lead-note{padding:34px;background:#eae4d8;border-top:3px solid var(--gold)}
+    .about-lead-note span{display:block;color:#8d7449;font-size:10px;font-weight:700;letter-spacing:.18em;margin-bottom:18px}
+    .about-lead-note strong{display:block;color:var(--navy);font:600 clamp(22px,2.5vw,30px)/1.45 "Playfair Display",serif}
+    .about-purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:35px}
+    .about-purpose-card{padding:30px;background:#f0ece3;border:1px solid #e3dccf}
+    .about-purpose-card span{color:#9a8050;font-size:10px;font-weight:700;letter-spacing:.18em}
+    .about-purpose-card h3{font:600 24px "Playfair Display",serif;color:var(--navy);margin:13px 0 9px}
+    .about-purpose-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
+    @media(max-width:760px){.about-hero{grid-template-columns:1fr;gap:28px;padding-top:62px;padding-bottom:48px}.about-hero-art{min-height:320px;max-width:470px}.about-lead{grid-template-columns:1fr;gap:25px}.about-purpose-grid{grid-template-columns:1fr}}
+    @media(max-width:520px){.about-hero-copy h1{font-size:43px}.about-hero-art{min-height:285px}.about-hero-book{height:72%;width:36%}.about-lead-note{padding:25px}}
   </style>
 </head>
 <body>
@@ -100,22 +132,43 @@
   </nav>
 </header>
 <main>
-  <section class="page-hero">
-    <p class="eyebrow">GET TO KNOW US</p>
-    <h1>About <em>BookBridge</em></h1>
-    <p>Thoughtful publishing support for ideas that deserve to be shared.</p>
-    <p class="about-tagline">Connecting Authors to the World.</p>
+  <section class="page-hero about-hero">
+    <div class="about-hero-copy">
+      <p class="eyebrow">GET TO KNOW US</p>
+      <h1>Ideas deserve<br><em>to be published.</em></h1>
+      <p>We help authors shape, prepare and present their work with thoughtful publishing support.</p>
+      <p class="about-tagline">Connecting Authors to the World.</p>
+      <a class="btn btn-light about-hero-link" href="/publish">Start your publishing journey</a>
+    </div>
+    <div class="about-hero-art" aria-label="Published books from BookBridge Academic Press">
+      <div class="about-hero-book about-hero-book-one"><img src="/books/llp/preview-1.jpg" alt="Lucid and Laconic Pharmaceutics" loading="lazy"></div>
+      <div class="about-hero-book about-hero-book-two"><img src="/books/ddfsngtas/preview-1.png" alt="Drug Delivery and Formulation Science" loading="lazy"></div>
+      <div class="about-hero-book about-hero-book-three"><img src="/books/EGSP/preview-1.jpg" alt="Essentials of General and Systemic Pharmacology" loading="lazy"></div>
+      <span class="about-art-caption">KNOWLEDGE · CREATIVITY · PUBLICATION</span>
+    </div>
   </section>
 
   <section class="section content-section">
     <div class="about-lead">
-      <p>BookBridge Academic Press is an independent publishing initiative based in Hyderabad, Telangana, India, serving authors worldwide. We work across academic and general-interest publishing, helping authors move from a manuscript or early idea towards a well-prepared book.</p>
-      <p>We believe that publishing should feel clear, considered and approachable. Every book begins with an idea and the effort behind it. Our role is to help authors navigate the practical stages of preparing, presenting and bringing that work to readers.</p>
+      <div class="about-lead-copy">
+        <p class="eyebrow">ABOUT BOOKBRIDGE</p>
+        <h2>Helping knowledge<br>find its readers.</h2>
+        <p>BookBridge Academic Press is an independent publishing initiative based in Hyderabad, Telangana, India, serving authors worldwide. We work across academic and general-interest publishing, helping authors move from a manuscript or early idea towards a well-prepared book.</p>
+        <p>We believe that publishing should feel clear, considered and approachable. Every book begins with an idea and the effort behind it. Our role is to help authors navigate the practical stages of preparing, presenting and bringing that work to readers.</p>
+      </div>
+      <div class="about-lead-note">
+        <span>OUR APPROACH</span>
+        <strong>Good ideas.<br>Carefully prepared.<br>Ready to reach readers.</strong>
+      </div>
     </div>
     <div class="about-section-heading">
       <p class="eyebrow">OUR PURPOSE</p>
       <h2>Making the publishing journey clearer.</h2>
       <p>Good publishing brings together the author's knowledge, careful preparation and a reader-friendly presentation. We aim to make those steps easier to understand and manage.</p>
+    </div>
+    <div class="about-purpose-grid">
+      <article class="about-purpose-card"><span>OUR MISSION</span><h3>Accessible publishing support</h3><p>To make the publishing process more approachable by offering practical guidance and thoughtful support to authors at every stage.</p></article>
+      <article class="about-purpose-card"><span>OUR VISION</span><h3>Knowledge Without Boundaries</h3><p>To help knowledge, creativity and meaningful ideas reach readers beyond geographical and academic boundaries.</p></article>
     </div>
     <div class="about-story-grid">
       <div>
