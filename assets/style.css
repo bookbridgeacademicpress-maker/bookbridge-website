@@ -779,7 +779,10 @@ a {
   margin-top: 20px;
   font-size: clamp(8px, 2.5vw, 10px);
   line-height: 1.4;
-  text-align: center;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
   white-space: nowrap;
 }
 
