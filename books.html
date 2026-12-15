@@ -159,6 +159,50 @@
       .book-grid-wide .book-authors { min-height:0; }
     }
 
+
+    /* CATALOGUE HERO: VISUALS WITHOUT BOOK-COVER COLLAGE */
+    .catalogue-hero {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(340px,.95fr);
+      align-items:center;
+      gap:clamp(28px,5vw,76px);
+      min-height:410px;
+      padding:58px clamp(24px,8vw,120px);
+      background:linear-gradient(115deg,#f4f6fb 0%,#edf5f4 58%,#f6f1e7 100%);
+      overflow:hidden;
+    }
+    .catalogue-hero-copy { max-width:620px; position:relative; z-index:1; }
+    .catalogue-hero-copy h1 { margin:0; }
+    .catalogue-hero-copy > p:last-child { max-width:530px; line-height:1.85; }
+    .catalogue-hero-art {
+      position:relative;
+      min-height:340px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(ellipse at 52% 52%,#dce8f2 0%,rgba(220,232,242,.4) 55%,transparent 73%);
+    }
+    .catalogue-hero-art svg { display:block; width:100%; max-width:570px; height:auto; overflow:visible; }
+    .art-caption {
+      position:absolute;
+      right:5%;
+      bottom:2px;
+      color:#60758a;
+      font-size:9px;
+      font-weight:700;
+      letter-spacing:.22em;
+    }
+    @media(max-width:900px) {
+      .catalogue-hero { grid-template-columns:1fr; gap:5px; padding-top:48px; padding-bottom:30px; }
+      .catalogue-hero-art { min-height:290px; }
+      .catalogue-hero-art svg { max-width:500px; }
+    }
+    @media(max-width:560px) {
+      .catalogue-hero { padding:40px 22px 24px; }
+      .catalogue-hero-art { min-height:230px; margin:0 -14px; }
+      .art-caption { right:8%; bottom:0; font-size:8px; }
+    }
+
   </style>
 </head>
 
@@ -182,22 +226,57 @@
 </header>
 
 <main>
-  <section class="page-hero">
-    <p class="eyebrow">BOOKBRIDGE CATALOGUE</p>
-    <h1>Books for learning,<br><em>discovery and reflection.</em></h1>
-    <p>Explore our current titles and find the details, authors and publication information for each book.</p>
-  </section>
-
-  <section class="books-intro" aria-label="Explore the BookBridge collection">
-    <div class="books-intro-copy">
-      <p class="eyebrow">A COLLECTION TO EXPLORE</p>
-      <h2>Knowledge takes many forms. Find the book that speaks to you.</h2>
-      <p>From pharmacy textbooks and practical learning resources to thoughtful general reading, explore titles created to inform, support learning and inspire curiosity.</p>
+  <section class="page-hero catalogue-hero">
+    <div class="catalogue-hero-copy">
+      <p class="eyebrow">BOOKBRIDGE CATALOGUE</p>
+      <h1>Books for learning,<br><em>discovery and reflection.</em></h1>
+      <p>Explore our current titles and find the details, authors and publication information for each book.</p>
     </div>
-    <div class="books-intro-visual" aria-label="Selected BookBridge book covers">
-      <img src="/books/llp/preview-1.jpg" alt="Lucid and Laconic Pharmaceutics book cover" loading="lazy">
-      <img src="/books/ddfsngtas/preview-1.png" alt="Drug Delivery and Formulation Science book cover" loading="lazy">
-      <img src="https://m.media-amazon.com/images/I/71ohVA0vTvL._SL1500_.jpg" alt="NANNA book cover" loading="lazy">
+    <div class="catalogue-hero-art" role="img" aria-label="Academic discovery illustration featuring a globe, microscope, laboratory flask, molecular model and graduation cap">
+      <svg viewBox="0 0 620 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="globeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9e5e5"/><stop offset="1" stop-color="#398b9b"/></linearGradient>
+          <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d99b"/><stop offset="1" stop-color="#c39242"/></linearGradient>
+          <linearGradient id="glassFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#a8d9df" stop-opacity=".65"/></linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="15" stdDeviation="14" flood-color="#24365d" flood-opacity=".14"/></filter>
+        </defs>
+        <circle cx="332" cy="207" r="177" fill="#e2eaf5" opacity=".7"/>
+        <circle cx="332" cy="207" r="145" fill="url(#globeFill)" stroke="#d0a45a" stroke-width="8" filter="url(#softShadow)"/>
+        <path d="M253 100c20 11 24 29 12 43l-20 20 10 26 35 10 14 33-18 28-32 5-22-30-27-4-16-37 19-38 5-35zM346 68l35 13 17 27-17 23 9 24 33 16 10 34-21 22-37-9-19-27-29-8-11-31 18-26-13-30zM390 236l33 3 25 25-15 38-31 13-27-22-3-30z" fill="#f0d5a0" opacity=".95"/>
+        <path d="M332 62c-45 79-45 211 0 290M332 62c45 79 45 211 0 290M191 207h282M206 145h252M206 269h252" fill="none" stroke="#e9f7f5" stroke-width="2" opacity=".65"/>
+        <ellipse cx="332" cy="207" rx="145" ry="55" fill="none" stroke="#e9f7f5" stroke-width="2" opacity=".65"/>
+        <path d="M332 353v28m-65 0h130" stroke="#c39242" stroke-width="8" stroke-linecap="round"/>
+        <g transform="translate(38 210)" filter="url(#softShadow)">
+          <path d="M55 0h42l-7 54h-28z" fill="#233c60"/>
+          <path d="M62 53h29l25 91H37z" fill="#f7f8f5" stroke="#8caab2" stroke-width="5"/>
+          <path d="M45 111h70l-7 29H52z" fill="#48a2ac" opacity=".85"/>
+          <path d="M64 0h25l-2-34H66z" fill="#d4a354"/>
+          <path d="M75-35h4" stroke="#d4a354" stroke-width="9" stroke-linecap="round"/>
+          <path d="M43 143h68" stroke="#233c60" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(448 47)" filter="url(#softShadow)">
+          <path d="M28 30h70l-8 20-9 14v61H45V64L36 50z" fill="#f8fbfa" stroke="#607f91" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M46 92h44v25H46z" fill="#55b3c0" opacity=".85"/>
+          <path d="M61 29V0h9v29" stroke="#607f91" stroke-width="7" stroke-linecap="round"/>
+          <path d="M61 0h9" stroke="#c39242" stroke-width="8" stroke-linecap="round"/>
+          <path d="M35 134h59" stroke="#c39242" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(420 260)" fill="none" stroke="#c39242" stroke-width="5">
+          <path d="M15 27l38-22 38 23-1 43-38 22-38-22zM53 5v43m38 0H53M15 27l38 21"/>
+          <circle cx="15" cy="27" r="9" fill="#f4d99b"/><circle cx="53" cy="5" r="9" fill="#f4d99b"/><circle cx="91" cy="28" r="9" fill="#f4d99b"/><circle cx="90" cy="71" r="9" fill="#f4d99b"/><circle cx="52" cy="93" r="9" fill="#f4d99b"/><circle cx="15" cy="70" r="9" fill="#f4d99b"/>
+        </g>
+        <g transform="translate(160 43)" filter="url(#softShadow)">
+          <path d="M-4 36l105-25 105 25-105 28z" fill="#20395c"/>
+          <path d="M38 48v25c38 28 82 28 125 0V48l-62 16z" fill="#2b5275"/>
+          <path d="M205 36v60" stroke="#c39242" stroke-width="5"/><circle cx="205" cy="100" r="7" fill="#c39242"/>
+        </g>
+        <g transform="translate(75 45)" fill="none" stroke="#6ca9a1" stroke-width="5" stroke-linecap="round">
+          <path d="M0 68c27-50 61-56 86-45-7 34-35 59-86 45z" fill="#b8d9c6" opacity=".8"/>
+          <path d="M7 65l65-37M45 55l-5-24M26 62l-2-18"/>
+        </g>
+        <path d="M58 380c110 25 212 23 310-2s165-23 214-5" fill="none" stroke="#d3a75b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <span class="art-caption">LEARN · EXPLORE · DISCOVER</span>
     </div>
   </section>
 
