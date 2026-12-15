@@ -66,14 +66,14 @@
   align-items: flex-end;
   width: max-content;
   gap: 19px;
-  padding: 0 20px;
-  animation: bookshelf-scroll 65s linear infinite;
+  padding: 0;
+  animation: bookshelf-scroll 30s linear infinite;
   will-change: transform;
 }
 
 .bookshelf-row.reverse .bookshelf-track {
   animation-direction: reverse;
-  animation-duration: 78s;
+  animation-duration: 34s;
 }
 
 .bookshelf-row:hover .bookshelf-track {
@@ -338,12 +338,12 @@
 
   .bookshelf-track {
     gap: 11px;
-    padding: 0 12px;
-    animation-duration: 48s;
+    padding: 0;
+    animation-duration: 23s;
   }
 
   .bookshelf-row.reverse .bookshelf-track {
-    animation-duration: 58s;
+    animation-duration: 27s;
   }
 
   .bookshelf-book {
