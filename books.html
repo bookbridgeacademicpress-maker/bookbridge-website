@@ -55,9 +55,9 @@
 
     .books-page .catalogue-hero{
       position:relative;isolation:isolate;display:grid;
-      grid-template-columns:minmax(0,.88fr) minmax(390px,1.12fr);
-      align-items:stretch;gap:clamp(32px,5vw,74px);
-      min-height:550px;padding:70px clamp(24px,8vw,122px);
+      grid-template-columns:1fr;
+      align-items:center;gap:0;
+      min-height:470px;padding:76px clamp(24px,8vw,122px);
       background:#1d2b29;color:#f5f1e8;overflow:hidden
     }
     .books-page .catalogue-hero::before{
@@ -65,7 +65,7 @@
       background:linear-gradient(90deg,#1d2b29 0%,rgba(29,43,41,.96) 72%,rgba(29,43,41,0) 100%)
     }
     .books-page .catalogue-hero::after{display:none}
-    .books-page .catalogue-hero-copy{align-self:center;max-width:590px;position:relative;z-index:2}
+    .books-page .catalogue-hero-copy{align-self:center;max-width:760px;position:relative;z-index:2}
     .books-page .catalogue-hero-copy .eyebrow{
       display:flex;align-items:center;gap:13px;margin:0 0 28px;
       color:#c9ad7b;font-size:10px;font-weight:700;letter-spacing:.25em
@@ -86,26 +86,6 @@
       color:#d9d4c7;font-size:9px;font-weight:600;letter-spacing:.17em
     }
     .books-page .hero-index span{color:#c9ad7b}
-    .books-page .catalogue-hero-art{
-      position:relative;align-self:stretch;min-height:390px;overflow:hidden;
-      background:#34413e;border:1px solid rgba(221,204,169,.25)
-    }
-    .books-page .catalogue-hero-art img{
-      display:block;width:100%;height:100%;min-height:390px;object-fit:cover;
-      object-position:48% center;filter:saturate(.72) contrast(1.04)
-    }
-    .books-page .catalogue-hero-art::after{
-      content:"";position:absolute;inset:0;
-      background:linear-gradient(90deg,rgba(20,32,30,.22),transparent 35%,rgba(20,32,30,.08))
-    }
-    .books-page .art-caption{
-      position:absolute;z-index:1;right:16px;bottom:15px;
-      padding:8px 11px;background:rgba(24,39,36,.84);color:#f4f0e7;
-      font:600 8px/1.4 "DM Sans",sans-serif;letter-spacing:.16em
-    }
-    .books-page .art-credit{position:absolute;left:14px;bottom:15px;z-index:2;color:#fff;font-size:9px;text-shadow:0 1px 4px #000}
-    .books-page .art-credit a{text-decoration:underline;text-underline-offset:3px}
-
     .books-page .catalogue{
       padding:76px clamp(24px,8vw,122px) 92px;background:#f4f1e9
     }
@@ -209,17 +189,15 @@
     .books-page .copyright{border-color:#394641}
 
     @media(max-width:900px){
-      .books-page .catalogue-hero{grid-template-columns:1fr;gap:28px;padding-top:58px;padding-bottom:54px}
+      .books-page .catalogue-hero{grid-template-columns:1fr;gap:0;padding-top:64px;padding-bottom:64px}
       .books-page .catalogue-hero::before{width:100%;background:linear-gradient(180deg,#1d2b29 0%,rgba(29,43,41,.9) 50%,rgba(29,43,41,.1) 100%)}
-      .books-page .catalogue-hero-art,.books-page .catalogue-hero-art img{height:320px;min-height:320px}
       .books-page .catalogue-tools{grid-template-columns:1fr 1fr}
       .books-page .catalogue-count{grid-column:1/-1;padding:0}
       .books-page .book-grid-wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
     }
     @media(max-width:560px){
-      .books-page .catalogue-hero{padding:45px 21px 35px;gap:25px}
+      .books-page .catalogue-hero{padding:48px 21px 44px;gap:0}
       .books-page .catalogue-hero-copy h1{font-size:43px}
-      .books-page .catalogue-hero-art,.books-page .catalogue-hero-art img{height:245px;min-height:245px}
       .books-page .catalogue{padding:48px 19px 62px}
       .books-page .catalogue-heading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:23px}
       .books-page .catalogue-tools{grid-template-columns:1fr;gap:12px;padding:16px 0 20px}
@@ -261,11 +239,6 @@
       <h1>Knowledge worth<br><em>sharing with the world.</em></h1>
       <p>Explore carefully presented academic and general-interest titles created to support learning, professional development and a lifelong curiosity.</p>
       <div class="hero-index"><span>01</span> PHARMACEUTICAL SCIENCES <span>·</span> PRACTICAL LEARNING <span>·</span> GENERAL READING</div>
-    </div>
-    <div class="catalogue-hero-art">
-      <img src="https://images.unsplash.com/photo-1758206523826-a65d4cf070aa?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000" alt="Medical laboratory technician examining a specimen through a microscope" loading="eager">
-      <span class="art-caption">RESEARCH · DISCOVERY · KNOWLEDGE</span>
-      <span class="art-credit">Photo: <a href="https://unsplash.com/photos/scientist-looks-through-a-microscope-in-a-laboratory-JqfxntbYPms" target="_blank" rel="noopener">Navy Medicine / Unsplash</a></span>
     </div>
   </section>
 
