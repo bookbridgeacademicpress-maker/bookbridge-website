@@ -431,8 +431,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       const detailStyle = document.createElement("style");
       detailStyle.textContent = `
-        .whatsapp-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; }
-        .whatsapp-icon { width:19px; height:19px; flex:0 0 19px; color:#25D366; }
+        .whatsapp-action { display:inline-flex; align-items:center; justify-content:center; gap:9px; background:#25D366 !important; color:#FFFFFF !important; border:1px solid #25D366 !important; }
+        .whatsapp-action:hover { background:#1DA851 !important; border-color:#1DA851 !important; color:#FFFFFF !important; }
+        .whatsapp-icon { width:19px; height:19px; flex:0 0 19px; color:#FFFFFF; }
         .detail-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
         .detail-actions .btn { min-width:190px; }
         .detail-actions .detail-whatsapp { border:1px solid var(--gold); }
