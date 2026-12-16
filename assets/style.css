@@ -2275,3 +2275,15 @@ body:has(.proposal-section) .service-card h3 {
 @media (prefers-reduced-motion: reduce) {
   .service-photo img { animation: none !important; transition: none !important; }
 }
+
+
+/* Publish With Us — clean text-only service cards */
+.service-grid-animated .service-card {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding: 22px 24px;
+  gap: 0;
+}
+.service-card-copy h3 { margin: 8px 0 8px; }
+.service-card-copy p { font-size: 12px; line-height: 1.65; }
+.service-photo { display: none !important; }
