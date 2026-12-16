@@ -1848,3 +1848,123 @@ main > section:nth-of-type(4) { animation-delay: .18s; }
   .audience-covers-literature { bottom:8px; right:5%; width:55%; height:50%; }
   .audience-covers-literature img { width:58%; height:90%; }
 }
+
+
+/* HOMEPAGE COVER VISIBILITY — definitive layout override */
+body .audience-section .audience-card {
+  min-height: 370px;
+  isolation: isolate;
+}
+body .audience-section .audience-card-copy {
+  width: 58%;
+  max-width: 58%;
+  flex: 0 0 58%;
+  z-index: 3;
+}
+body .audience-section .audience-covers {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  bottom: auto;
+  width: 40%;
+  height: 88%;
+  transform: translateY(-50%);
+  overflow: visible;
+  z-index: 1;
+}
+body .audience-section .audience-covers img {
+  position: absolute;
+  display: block;
+  object-fit: contain !important;
+  object-position: center;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 10px 24px rgba(22, 29, 42, .18);
+}
+body .audience-section .audience-covers-academic img:nth-child(1) {
+  left: 0;
+  top: 18%;
+  width: 34%;
+  height: 68%;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+body .audience-section .audience-covers-academic img:nth-child(2) {
+  left: 31%;
+  top: 7%;
+  width: 36%;
+  height: 82%;
+  transform: rotate(0);
+  z-index: 2;
+}
+body .audience-section .audience-covers-academic img:nth-child(3) {
+  right: 0;
+  top: 19%;
+  width: 34%;
+  height: 67%;
+  transform: rotate(8deg);
+  z-index: 1;
+}
+body .audience-section .audience-covers-literature {
+  right: 8%;
+  width: 38%;
+  height: 88%;
+}
+body .audience-section .audience-covers-literature img {
+  right: 12%;
+  top: 5%;
+  width: 66%;
+  height: 90%;
+  transform: rotate(3deg);
+}
+@media (max-width: 850px) {
+  body .audience-section .audience-card { min-height: 350px; }
+  body .audience-section .audience-card-copy { width: 57%; max-width: 57%; flex-basis: 57%; }
+  body .audience-section .audience-covers { width: 42%; right: 8px; }
+}
+@media (max-width: 560px) {
+  body .audience-section .audience-card {
+    min-height: 430px;
+    padding: 23px;
+  }
+  body .audience-section .audience-card-copy {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+    padding-bottom: 178px;
+  }
+  body .audience-section .audience-covers {
+    top: auto;
+    bottom: 8px;
+    right: 10px;
+    width: 76%;
+    height: 43%;
+    transform: none;
+  }
+  body .audience-section .audience-covers-academic img:nth-child(1) {
+    left: 2%; top: 17%; width: 29%; height: 73%;
+  }
+  body .audience-section .audience-covers-academic img:nth-child(2) {
+    left: 32%; top: 5%; width: 34%; height: 88%;
+  }
+  body .audience-section .audience-covers-academic img:nth-child(3) {
+    right: 2%; top: 17%; width: 29%; height: 73%;
+  }
+  body .audience-section .audience-covers-literature {
+    right: 5%;
+    width: 58%;
+    height: 44%;
+  }
+  body .audience-section .audience-covers-literature img {
+    right: 16%;
+    top: 3%;
+    width: 55%;
+    height: 94%;
+  }
+}
