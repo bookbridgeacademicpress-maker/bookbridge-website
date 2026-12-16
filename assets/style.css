@@ -2287,3 +2287,16 @@ body:has(.proposal-section) .service-card h3 {
 .service-card-copy h3 { margin: 8px 0 8px; }
 .service-card-copy p { font-size: 12px; line-height: 1.65; }
 .service-photo { display: none !important; }
+
+
+/* Publish With Us — improve service description readability */
+.service-grid-animated .service-card-copy p {
+  font-size: 16px;
+  line-height: 1.75;
+}
+@media (max-width: 480px) {
+  .service-grid-animated .service-card-copy p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
