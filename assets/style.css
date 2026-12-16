@@ -2229,3 +2229,49 @@ body:has(.proposal-section) .service-card h3 {
   .service-card-copy h3 { font-size: 16px; }
   .service-card-copy p { font-size: 11px; }
 }
+
+
+/* PUBLISH WITH US — real photographic service visuals */
+.service-photo {
+  position: relative;
+  width: 104px;
+  height: 112px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e9e5dc;
+  isolation: isolate;
+}
+.service-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  transform: scale(1.015);
+  animation: service-photo-drift 18s ease-in-out infinite alternate;
+  transition: transform .7s ease, filter .7s ease;
+}
+.service-grid-animated .service-card:hover .service-photo img {
+  transform: scale(1.08);
+  filter: saturate(1.04);
+}
+.service-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: inherit;
+  pointer-events: none;
+}
+@keyframes service-photo-drift {
+  from { transform: scale(1.015) translate3d(0,0,0); }
+  to { transform: scale(1.075) translate3d(-1.5%, -1%, 0); }
+}
+@media (max-width: 480px) {
+  .service-photo { width: 88px; height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-photo img { animation: none !important; transition: none !important; }
+}
