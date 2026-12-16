@@ -96,6 +96,29 @@
       gap: 34px;
       align-items: start;
     }
+
+    .feedback-examples { margin-top: 58px; }
+    .feedback-examples-heading { max-width: 680px; margin-bottom: 22px; }
+    .feedback-examples-heading h2 {
+      margin: 0 0 9px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(24px, 3vw, 31px);
+      line-height: 1.25;
+    }
+    .feedback-examples-heading > p:last-child { color: #687174; line-height: 1.65; margin: 0; }
+    .feedback-example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feedback-example {
+      padding: 20px;
+      border: 1px solid rgba(31, 55, 58, .12);
+      border-radius: 13px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(25, 36, 39, .035);
+    }
+    .feedback-example span { color: #a27e43; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+    .feedback-example p { color: #475457; font-size: 14px; line-height: 1.7; margin: 10px 0 0; }
+    @media (max-width: 760px) { .feedback-example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .feedback-example-grid { grid-template-columns: 1fr; } .feedback-examples { margin-top: 42px; } }
+
     .feedback-panel {
       padding: 30px;
       border: 1px solid rgba(31, 55, 58, .12);
@@ -261,6 +284,22 @@
       </form>
     </aside>
     </div>
+
+    <section class="feedback-examples" aria-labelledby="feedback-examples-title">
+      <div class="feedback-examples-heading">
+        <p class="eyebrow">EXAMPLE FEEDBACK</p>
+        <h2 id="feedback-examples-title">What readers and authors can share</h2>
+        <p>These are illustrative examples to show the kind of feedback you can leave. They are not actual customer reviews.</p>
+      </div>
+      <div class="feedback-example-grid">
+        <article class="feedback-example"><span>BOOK EXPERIENCE</span><p>“The book was well organised and the subject matter was easy to follow.”</p></article>
+        <article class="feedback-example"><span>PUBLISHING SUPPORT</span><p>“The publishing process was explained clearly, which helped me understand the next steps.”</p></article>
+        <article class="feedback-example"><span>DESIGN SUGGESTION</span><p>“I appreciate a clean, readable layout. More subject-wise titles would be useful.”</p></article>
+        <article class="feedback-example"><span>AUTHOR FEEDBACK</span><p>“A helpful platform for authors looking for guidance with preparing their manuscripts.”</p></article>
+        <article class="feedback-example"><span>READER SUGGESTION</span><p>“It would be great to see more practical learning resources and updated editions.”</p></article>
+        <article class="feedback-example"><span>GENERAL FEEDBACK</span><p>“The website makes it easy to find information about books and publishing support.”</p></article>
+      </div>
+    </section>
   </section>
 </main>
 
