@@ -79,29 +79,62 @@ doc.setTextColor(45,56,59);doc.setFont("helvetica","normal");doc.setFontSize(9);
 let ry=190;const rows=[["Subtotal",t.subtotal],["Discount",-t.discount],["Taxable amount",t.taxable],["GST / tax ("+(Number(p.taxRate)||0)+"%)",t.tax],["TOTAL",t.total]];doc.setFontSize(10);rows.forEach((r,i)=>{doc.setFont("helvetica",i===4?"bold":"normal");doc.setTextColor(i===4?29:75,i===4?55:83,i===4?60:85);doc.text(r[0],145,ry);doc.text("INR "+r[1].toFixed(2),190,ry,{align:"right"});ry+=8});doc.setFont("helvetica","bold");doc.text("Payment status: "+p.paymentStatus,18,210);if(p.paymentMethod) {doc.setFont("helvetica","normal");doc.text("Payment reference: "+p.paymentMethod,18,217)}if(p.gstin){doc.text("GSTIN: "+p.gstin,18,224)}if(p.notes){doc.setFontSize(8);doc.text(doc.splitTextToSize("Notes: "+p.notes,170),18,235)}doc.setFontSize(8);doc.setTextColor(120,125,123);doc.text("Thank you for choosing BookBridge Academic Press.",105,282,{align:"center"});doc.save(record.document_number+".pdf")}
 
 function loadBrandLogo(){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("The BookBridge logo could not be loaded. Please refresh and try again."));img.src="/logo.png";})}
-async function certificatePdf(record){const p=record.payload,doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});const W=297,H=210;
-doc.setFillColor(247,247,243);doc.rect(0,0,W,H,"F");
-// Rich double frame and corner accents
-doc.setFillColor(22,43,54);doc.rect(0,0,W,13,"F");doc.rect(0,H-13,W,13,"F");
-doc.setDrawColor(190,153,83);doc.setLineWidth(1.1);doc.rect(8,8,W-16,H-16);doc.setLineWidth(.35);doc.rect(12,12,W-24,H-24);
-doc.setFillColor(190,153,83);[[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(([x,y])=>doc.circle(x,y,1.5,"F"));
-doc.setTextColor(22,43,54);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("BOOKBRIDGE ACADEMIC PRESS",W/2,25,{align:"center",charSpace:1.1});
-try{const logo=await loadBrandLogo();const maxW=43,maxH=25,ratio=Math.min(maxW/logo.width,maxH/logo.height);const iw=logo.width*ratio,ih=logo.height*ratio;doc.addImage(logo,"PNG",(W-iw)/2,29,iw,ih,"brand-logo","FAST");}catch(e){doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("ADVANCING KNOWLEDGE. PUBLISHING EXCELLENCE.",W/2,39,{align:"center"});}
-doc.setDrawColor(190,153,83);doc.setLineWidth(.55);doc.line(78,59,219,59);
-doc.setTextColor(22,43,54);doc.setFont("times","bold");doc.setFontSize(27);doc.text("CERTIFICATE OF PUBLICATION",W/2,76,{align:"center"});
-doc.setTextColor(130,105,62);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("PROUDLY PRESENTED TO",W/2,91,{align:"center",charSpace:1.8});
-doc.setTextColor(22,43,54);doc.setFont("times","bold");doc.setFontSize(23);const authorLines=doc.splitTextToSize(p.authorName,235);doc.text(authorLines,W/2,105,{align:"center"});
-const authorBottom=105+(authorLines.length-1)*9;
-doc.setDrawColor(190,153,83);doc.line(112,authorBottom+6,185,authorBottom+6);
-doc.setTextColor(75,86,88);doc.setFont("times","normal");doc.setFontSize(13);doc.text("is recognised as an author of the published work",W/2,authorBottom+17,{align:"center"});
-doc.setTextColor(22,43,54);doc.setFont("times","bold");doc.setFontSize(16);const titleLines=doc.splitTextToSize(p.bookTitle,235);doc.text(titleLines,W/2,authorBottom+30,{align:"center"});
-let y=authorBottom+30+(titleLines.length-1)*7+9;
-if(p.isbn){doc.setTextColor(130,105,62);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text("ISBN  "+p.isbn,W/2,y,{align:"center"});y+=9}
-doc.setTextColor(75,86,88);doc.setFont("times","normal");doc.setFontSize(10);const noteLines=doc.splitTextToSize(p.certificateNote,220);doc.text(noteLines,W/2,y,{align:"center"});
-doc.setTextColor(22,43,54);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("DATE OF PUBLICATION",75,177,{align:"center",charSpace:1});doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(dateText(p.publicationDate),75,184,{align:"center"});
-doc.setDrawColor(190,153,83);doc.line(178,174,238,174);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(22,43,54);doc.text("PUBLISHER",208,181,{align:"center"});doc.setFont("helvetica","normal");doc.setFontSize(7);doc.text("BookBridge Academic Press",208,187,{align:"center"});
-doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(225,220,205);doc.text("CERTIFICATE ID  "+record.document_number,W/2,202,{align:"center"});
-doc.save(record.document_number+".pdf")}
+async function certificatePdf(record){
+const p=record.payload,doc=new window.jspdf.jsPDF({orientation:"portrait",unit:"mm",format:"a4"}),W=210,H=297;
+doc.setFillColor(255,255,252);doc.rect(0,0,W,H,"F");
+// Fine double-line frame in the same formal navy-and-gold style as the supplied reference.
+doc.setDrawColor(184,139,43);doc.setLineWidth(1.15);doc.rect(5,5,W-10,H-10);
+doc.setLineWidth(.35);doc.rect(8,8,W-16,H-16);
+doc.setDrawColor(22,43,70);doc.setLineWidth(.45);doc.rect(11,11,W-22,H-22);
+// Decorative corner flourishes, built as vector linework so they print crisply.
+function flourish(x,y,sx,sy){
+doc.setDrawColor(184,139,43);doc.setLineWidth(.75);
+for(let i=0;i<4;i++){const r=4+i*3;doc.ellipse(x+sx*(r*.75),y+sy*(r*.55),r,r*.72,"S")}
+doc.setLineWidth(.5);doc.line(x,y,x+sx*24,y+sy*24);doc.line(x+sx*4,y+sy*2,x+sx*27,y+sy*2);
+for(let i=0;i<5;i++){const xx=x+sx*(7+i*4),yy=y+sy*(4+i*3);doc.ellipse(xx,yy,2.2,4.2,"S")}
+}
+flourish(14,14,1,1);flourish(W-14,14,-1,1);flourish(14,H-14,1,-1);flourish(W-14,H-14,-1,-1);
+// Subtle laurel branches along both sides.
+doc.setDrawColor(220,199,145);doc.setLineWidth(.4);
+for(const side of [1,-1]){
+const x=side===1?25:W-25;
+doc.line(x,83,x,215);
+for(let i=0;i<9;i++){const yy=88+i*14;doc.ellipse(x+side*(i%2?4:3),yy,2.1,5.3,"S");doc.ellipse(x-side*(i%2?4:3),yy+5,2.1,5.3,"S")}
+}
+try{
+const logo=await loadBrandLogo();const maxW=66,maxH=42,ratio=Math.min(maxW/logo.width,maxH/logo.height),iw=logo.width*ratio,ih=logo.height*ratio;
+doc.addImage(logo,"PNG",(W-iw)/2,18,iw,ih,"brand-logo","FAST");
+}catch(e){
+doc.setTextColor(22,43,70);doc.setFont("times","bold");doc.setFontSize(22);doc.text("BOOKBRIDGE",W/2,38,{align:"center"});
+doc.setFont("times","normal");doc.setFontSize(10);doc.text("ACADEMIC PRESS",W/2,45,{align:"center",charSpace:2});
+}
+doc.setTextColor(22,43,70);doc.setFont("times","italic");doc.setFontSize(11);doc.text("Connecting Authors to the World",W/2,69,{align:"center"});
+doc.setFont("times","normal");doc.setFontSize(10);doc.text("Hyderabad, Telangana, India",W/2,78,{align:"center"});
+doc.setDrawColor(184,139,43);doc.setLineWidth(.6);doc.line(76,84,134,84);
+doc.setTextColor(184,139,43);doc.setFont("times","normal");doc.setFontSize(33);doc.text("CERTIFICATE",W/2,108,{align:"center",charSpace:1.6});
+doc.setTextColor(22,43,70);doc.setFont("times","bold");doc.setFontSize(15);doc.text("OF APPRECIATION",W/2,120,{align:"center",charSpace:2});
+doc.setDrawColor(184,139,43);doc.line(45,125,165,125);
+doc.setTextColor(22,43,70);doc.setFont("times","normal");doc.setFontSize(13);doc.text("This is to certify that",W/2,141,{align:"center"});
+const authorLines=doc.splitTextToSize(p.authorName,145);doc.setFont("times","bold");doc.setFontSize(17);doc.text(authorLines,W/2,157,{align:"center"});
+let y=157+(authorLines.length-1)*8+15;
+doc.setFont("times","normal");doc.setFontSize(12);doc.text("has successfully authored and contributed to the publication of the",W/2,y,{align:"center"});
+y+=10;doc.text("textbook titled",W/2,y,{align:"center"});y+=13;
+const titleLines=doc.splitTextToSize("“"+p.bookTitle+"”",150);doc.setFont("times","bolditalic");doc.setFontSize(16);doc.text(titleLines,W/2,y,{align:"center"});
+y+=titleLines.length*8+9;
+doc.setFont("times","normal");doc.setFontSize(11);doc.text("published by",W/2,y,{align:"center"});y+=8;
+doc.setFont("times","bold");doc.setFontSize(13);doc.text("BookBridge Academic Press.",W/2,y,{align:"center"});y+=12;
+doc.setFont("times","normal");doc.setFontSize(10.5);const note=p.certificateNote||"We extend our sincere appreciation for the author's valuable contribution, dedication, and commitment to academic excellence.";
+const noteLines=doc.splitTextToSize(note,145);doc.text(noteLines,W/2,y,{align:"center"});
+// Publication particulars and authorised signatory.
+const metaY=245;doc.setTextColor(22,43,70);doc.setFont("times","bold");doc.setFontSize(10);
+doc.text("ISBN",28,metaY);doc.setFont("times","normal");doc.text(p.isbn||"—",49,metaY);
+doc.setFont("times","bold");doc.text("Year of Publication",28,metaY+10);doc.setFont("times","normal");doc.text(p.publicationDate?String(new Date(p.publicationDate+"T00:00:00").getFullYear()):"—",72,metaY+10);
+doc.setDrawColor(184,139,43);doc.line(72,270,138,270);
+doc.setFont("times","bold");doc.setFontSize(10);doc.text("Authorised Signatory",W/2,277,{align:"center"});
+doc.setFont("times","normal");doc.setFontSize(9);doc.text("BookBridge Academic Press",W/2,283,{align:"center"});
+doc.setFont("helvetica","normal");doc.setFontSize(6.5);doc.setTextColor(135,125,105);doc.text("CERTIFICATE REFERENCE  "+record.document_number,W/2,290,{align:"center"});
+doc.save(record.document_number+".pdf");
+}
 
 function createLocalNumber(prefix){const d=new Date(),pad=n=>String(n).padStart(2,"0"),stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());const suffix=Math.random().toString(36).slice(2,6).toUpperCase();return prefix+stamp+"-"+suffix}
 $("invoice-tab").addEventListener("click",()=>{$("invoice-tab").setAttribute("aria-selected","true");$("certificate-tab").setAttribute("aria-selected","false");$("invoice-form").classList.remove("hidden");$("certificate-form").classList.add("hidden");clearMsg()});
