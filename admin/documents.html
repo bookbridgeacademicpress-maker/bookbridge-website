@@ -30,8 +30,11 @@ main{width:min(1180px,calc(100% - 32px));margin:36px auto 70px}.heading{margin-b
 <div class="field"><label for="inv-due">Due date</label><input id="inv-due" type="date"></div>
 <div class="field"><label for="inv-name">Author / Customer name *</label><input id="inv-name" maxlength="180" required></div>
 <div class="field"><label for="inv-email">Email</label><input id="inv-email" type="email" maxlength="180"></div>
+<div class="field"><label for="inv-phone">Phone</label><input id="inv-phone" maxlength="40"></div>
+<div class="field"><label for="inv-place">Place of supply</label><input id="inv-place" maxlength="100" value="Telangana"></div>
+<div class="field"><label for="inv-customer-gstin">Customer GSTIN</label><input id="inv-customer-gstin" maxlength="20"></div>
 <div class="field full"><label for="inv-address">Billing address</label><textarea id="inv-address" maxlength="1000"></textarea></div>
-<div class="field full"><label for="inv-description">Book / service description *</label><input id="inv-description" maxlength="300" placeholder="e.g. Manuscript formatting and publishing support" required></div>
+<div class="field full"><label for="inv-description">Book / service description *</label><select id="inv-description" required><option value="">Select a book / service</option><optgroup label="Publishing services"><option>Book Printing</option><option>Publishing</option><option>ISBN Registration</option><option>Manuscript Formatting</option><option>Editing</option><option>Proofreading</option><option>Cover Design</option><option>Typesetting & Layout</option><option>Publishing Setup Support</option><option>Print-on-Demand</option><option>Distribution</option><option>Author Promotion</option></optgroup><optgroup label="Books & other"><option>Book Purchase</option><option>Author Copies</option><option>Custom Book / Bulk Order</option><option>Other</option></optgroup></select><p class="help">Choose the closest description. Add specific book details in the Book title field.</p></div>
 <div class="field"><label for="inv-book">Book title (optional)</label><input id="inv-book" maxlength="300"></div>
 <div class="field"><label for="inv-isbn">ISBN (optional)</label><input id="inv-isbn" maxlength="40"></div>
 <div class="field"><label for="inv-qty">Quantity</label><input id="inv-qty" type="number" min="1" max="10000" step="1" value="1" required></div>
@@ -72,11 +75,65 @@ function dateText(s){if(!s)return "";const d=new Date(s+"T00:00:00");return Numb
 function invoiceTotals(p){const subtotal=Math.max(0,Number(p.quantity)||0)*Math.max(0,Number(p.rate)||0),discount=Math.min(subtotal,Math.max(0,Number(p.discount)||0)),taxable=subtotal-discount,tax=taxable*Math.max(0,Number(p.taxRate)||0)/100;return {subtotal,discount,taxable,tax,total:taxable+tax}}
 function basePdf(){if(!window.jspdf?.jsPDF)throw new Error("The PDF library did not load. Refresh the page and try again.");return new window.jspdf.jsPDF({unit:"mm",format:"a4"})}
 function addBrand(doc){doc.setTextColor(29,55,60);doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("BOOKBRIDGE",18,20);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(150,119,67);doc.text("ACADEMIC PRESS",18,25);doc.setTextColor(80,91,94);doc.setFontSize(9);doc.text("Hyderabad, Telangana, India",18,32);doc.text("bookbridgeacademicpress@gmail.com  |  +91 70138 07906",18,37);doc.setDrawColor(183,154,99);doc.setLineWidth(.6);doc.line(18,43,192,43)}
-function invoicePdf(record){const p=record.payload,t=invoiceTotals(p),doc=basePdf();addBrand(doc);doc.setFont("helvetica","bold");doc.setFontSize(23);doc.setTextColor(29,55,60);doc.text("INVOICE",18,58);doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text("Invoice No: "+record.document_number,18,67);doc.text("Invoice date: "+dateText(p.invoiceDate),18,73);if(p.dueDate)doc.text("Due date: "+dateText(p.dueDate),18,79);
-doc.setFont("helvetica","bold");doc.text("BILL TO",18,94);doc.setFont("helvetica","normal");doc.text(doc.splitTextToSize(p.customerName,85),18,101);let y=108;if(p.email){doc.text(p.email,18,y);y+=6}if(p.address){doc.text(doc.splitTextToSize(p.address,85),18,y);y+=Math.min(24,doc.splitTextToSize(p.address,85).length*5)}
-doc.setFillColor(29,55,60);doc.rect(18,133,174,10,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text("DESCRIPTION",22,139.5);doc.text("QTY",135,139.5);doc.text("RATE",151,139.5);doc.text("AMOUNT",190,139.5,{align:"right"});
-doc.setTextColor(45,56,59);doc.setFont("helvetica","normal");doc.setFontSize(9);const desc=[p.description,p.bookTitle?"Book: "+p.bookTitle:"",p.isbn?"ISBN: "+p.isbn:""].filter(Boolean).join("\n");doc.text(doc.splitTextToSize(desc,105),22,152);doc.text(String(p.quantity),135,152);doc.text(Number(p.rate).toFixed(2),151,152);doc.text((t.subtotal).toFixed(2),190,152,{align:"right"});doc.setDrawColor(225,220,210);doc.line(18,178,192,178);
-let ry=190;const rows=[["Subtotal",t.subtotal],["Discount",-t.discount],["Taxable amount",t.taxable],["GST / tax ("+(Number(p.taxRate)||0)+"%)",t.tax],["TOTAL",t.total]];doc.setFontSize(10);rows.forEach((r,i)=>{doc.setFont("helvetica",i===4?"bold":"normal");doc.setTextColor(i===4?29:75,i===4?55:83,i===4?60:85);doc.text(r[0],145,ry);doc.text("INR "+r[1].toFixed(2),190,ry,{align:"right"});ry+=8});doc.setFont("helvetica","bold");doc.text("Payment status: "+p.paymentStatus,18,210);if(p.paymentMethod) {doc.setFont("helvetica","normal");doc.text("Payment reference: "+p.paymentMethod,18,217)}if(p.gstin){doc.text("GSTIN: "+p.gstin,18,224)}if(p.notes){doc.setFontSize(8);doc.text(doc.splitTextToSize("Notes: "+p.notes,170),18,235)}doc.setFontSize(8);doc.setTextColor(120,125,123);doc.text("Thank you for choosing BookBridge Academic Press.",105,282,{align:"center"});doc.save(record.document_number+".pdf")}
+function amountWords(value){
+let n=Math.round(Number(value)||0);if(n===0)return "ZERO";
+const one=["","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN"],ten=["","","TWENTY","THIRTY","FORTY","FIFTY","SIXTY","SEVENTY","EIGHTY","NINETY"];
+function under(x){return x<20?one[x]:ten[Math.floor(x/10)]+(x%10?" "+one[x%10]:"")}
+function words(x){if(x<100)return under(x);if(x<1000)return one[Math.floor(x/100)]+" HUNDRED"+(x%100?" "+under(x%100):"");if(x<100000)return words(Math.floor(x/1000))+" THOUSAND"+(x%1000?" "+words(x%1000):"");if(x<10000000)return words(Math.floor(x/100000))+" LAKH"+(x%100000?" "+words(x%100000):"");return words(Math.floor(x/10000000))+" CRORE"+(x%10000000?" "+words(x%10000000):"")}
+return words(n)+" ONLY";
+}
+function invoicePdf(record){
+const p=record.payload,t=invoiceTotals(p),doc=basePdf(),W=210;
+doc.setFillColor(255,255,255);doc.rect(0,0,210,297,"F");
+// Brand header with a restrained navy/gold divider.
+try{const logo=loadBrandLogo();}catch(e){}
+doc.setTextColor(22,43,70);doc.setFont("times","bold");doc.setFontSize(21);doc.text("BOOKBRIDGE",18,23);
+doc.setTextColor(184,139,43);doc.setFont("times","bold");doc.text("ACADEMIC PRESS",18,31);
+doc.setFont("times","italic");doc.setFontSize(8.5);doc.setTextColor(22,43,70);doc.text("Connecting Authors to the World",18,38);
+doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.text("Hyderabad, Telangana, India",132,17);doc.text("bookbridgeacademicpress@gmail.com",132,23);doc.text("bookbridgeap.com",132,29);doc.text("+91 70138 07906",132,35);
+doc.setDrawColor(22,43,70);doc.setLineWidth(.6);doc.line(12,49,198,49);doc.setDrawColor(184,139,43);doc.line(12,51,198,51);
+doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(22,43,70);doc.text("TAX INVOICE",105,63,{align:"center"});
+// Customer and invoice particulars, arranged in paired columns like the supplied invoice.
+const box=(x,y,w,h)=>{doc.setDrawColor(95,119,150);doc.setLineWidth(.25);doc.rect(x,y,w,h)};
+const rows=[
+["Name",p.customerName,"Invoice No.",record.document_number],
+["Address",p.address||"—","Invoice Date",dateText(p.invoiceDate)],
+["Phone",p.phone||"—","Place of Supply",p.placeOfSupply||"—"],
+["Email",p.email||"—","GSTIN",p.customerGstin||"—"]
+];
+let yy=70;const heights=[9,17,9,9];
+rows.forEach((r,i)=>{const h=heights[i];box(12,yy,186,h);doc.setFillColor(232,239,248);doc.rect(12,yy,24,h,"F");doc.rect(103,yy,25,h,"F");doc.setFont("helvetica","bold");doc.setFontSize(7.3);doc.setTextColor(22,43,70);doc.text(r[0],14,yy+5.8);doc.text(r[2],105,yy+5.8);doc.setFont("helvetica","normal");doc.setFontSize(7.2);doc.text(doc.splitTextToSize(String(r[1]),64),38,yy+5.8);doc.text(doc.splitTextToSize(String(r[3]),66),130,yy+5.8);doc.setDrawColor(95,119,150);doc.line(36,yy,36,yy+h);doc.line(103,yy,103,yy+h);doc.line(128,yy,128,yy+h);yy+=h});
+// Item particulars table (same columns as the supplied reference).
+const cols=[12,22,67,88,101,117,139,154,171,198],headerY=yy+7,headH=11;
+doc.setFillColor(232,239,248);doc.rect(12,headerY,186,headH,"F");doc.setDrawColor(65,91,126);doc.rect(12,headerY,186,headH);
+for(let i=1;i<cols.length-1;i++)doc.line(cols[i],headerY,cols[i],headerY+headH);
+doc.setFont("helvetica","bold");doc.setFontSize(6.3);doc.setTextColor(22,43,70);
+const heads=["Sr. No.","Name of Product / Service","HSN / SAC","Qty","Rate","Taxable Value","IGST %","IGST Amt","Total"];
+heads.forEach((h,i)=>doc.text(h,(cols[i]+cols[i+1])/2,headerY+4.2,{align:"center",maxWidth:cols[i+1]-cols[i]-1}));
+const desc=[p.description,p.bookTitle?"Book: "+p.bookTitle:"",p.isbn?"ISBN: "+p.isbn:""].filter(Boolean).join("\n");
+const descLines=doc.splitTextToSize(desc,43);const rowH=Math.max(17,descLines.length*3.2+7),rowY=headerY+headH;
+doc.setDrawColor(95,119,150);doc.rect(12,rowY,186,rowH);for(let i=1;i<cols.length-1;i++)doc.line(cols[i],rowY,cols[i],rowY+rowH);
+doc.setFont("helvetica","normal");doc.setFontSize(6.6);doc.setTextColor(30,42,55);
+const vals=[ "1",descLines,p.hsnSac||"—",Number(p.quantity).toFixed(2),Number(p.rate).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}),t.taxable.toFixed(2),Number(p.taxRate||0).toFixed(2),t.tax.toFixed(2),t.total.toFixed(2)];
+vals.forEach((v,i)=>{if(i===1)doc.text(v,cols[i]+2,rowY+5);else doc.text(String(v),(cols[i]+cols[i+1])/2,rowY+6,{align:"center",maxWidth:cols[i+1]-cols[i]-1})});
+let sy=rowY+rowH;const totalRows=[["Total",p.quantity,t.taxable,t.tax,t.total],["Discount","",t.discount,"",t.total]];
+totalRows.forEach((r,idx)=>{const h=8;doc.setFillColor(232,239,248);doc.rect(12,sy,186,h,"F");doc.setDrawColor(95,119,150);doc.rect(12,sy,186,h);doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text(r[0],idx?139:125,sy+5.3,{align:"right"});if(!idx){doc.text(Number(p.quantity).toFixed(2),108,sy+5.3,{align:"right"});doc.text(t.taxable.toFixed(2),152,sy+5.3,{align:"right"});doc.text(t.tax.toFixed(2),170,sy+5.3,{align:"right"});doc.text(t.total.toFixed(2),196,sy+5.3,{align:"right"})}else{doc.text(t.discount.toFixed(2),152,sy+5.3,{align:"right"});doc.text(t.total.toFixed(2),196,sy+5.3,{align:"right"})}sy+=h});
+// Bottom particulars: amount in words and terms on left; tax summary and signatory on right.
+const bottomY=sy+7,boxH=62;doc.setDrawColor(65,91,126);doc.rect(12,bottomY,186,boxH);doc.line(111,bottomY,111,bottomY+boxH);
+doc.setFont("helvetica","bold");doc.setFontSize(7);doc.setTextColor(22,43,70);doc.text("Total in words",16,bottomY+7);
+doc.setFont("helvetica","bold");doc.setFontSize(7.2);doc.text(doc.splitTextToSize("RUPEES "+amountWords(t.total),88),61,bottomY+14,{align:"center"});
+doc.setDrawColor(160,170,180);doc.line(16,bottomY+23,107,bottomY+23);
+doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("Terms & Conditions",16,bottomY+30);
+doc.setFont("helvetica","normal");doc.setFontSize(6.3);
+const terms=(p.terms||"Payment is due upon receipt unless otherwise agreed in writing.\nThis invoice covers the book / publishing services listed above.\nFor queries regarding this invoice, please contact us using the details in the header.").split("\n");
+doc.text(doc.splitTextToSize(terms.map(x=>"• "+x).join("\n"),89),16,bottomY+36);
+let ry=bottomY+8;const sums=[["Taxable Amount",t.taxable],["IGST",t.tax],["Total Tax",t.tax],["Total Amount After Tax",t.total]];
+sums.forEach((r,i)=>{doc.setFont("helvetica",i===3?"bold":"normal");doc.setFontSize(i===3?8:7);doc.text(r[0],114,ry);doc.text("₹"+r[1].toFixed(2),194,ry,{align:"right"});ry+=8});
+doc.setFont("helvetica","normal");doc.setFontSize(5.8);doc.text("Certified that the particulars given above are true and correct.",155,bottomY+42,{align:"center"});
+doc.setFont("helvetica","bold");doc.setFontSize(7);doc.text("For BookBridge Academic Press",155,bottomY+49,{align:"center"});
+doc.setDrawColor(22,43,70);doc.line(132,bottomY+55,178,bottomY+55);doc.setFont("helvetica","normal");doc.setFontSize(5.8);doc.text("Authorised Signatory",155,bottomY+59,{align:"center"});
+doc.save(record.document_number+".pdf");
+}
 
 function loadBrandLogo(){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("The BookBridge logo could not be loaded. Please refresh and try again."));img.src="/logo.png";})}
 async function certificatePdf(record){
@@ -139,7 +196,7 @@ doc.save(record.document_number+".pdf");
 function createLocalNumber(prefix){const d=new Date(),pad=n=>String(n).padStart(2,"0"),stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());const suffix=Math.random().toString(36).slice(2,6).toUpperCase();return prefix+stamp+"-"+suffix}
 $("invoice-tab").addEventListener("click",()=>{$("invoice-tab").setAttribute("aria-selected","true");$("certificate-tab").setAttribute("aria-selected","false");$("invoice-form").classList.remove("hidden");$("certificate-form").classList.add("hidden");clearMsg()});
 $("certificate-tab").addEventListener("click",()=>{$("certificate-tab").setAttribute("aria-selected","true");$("invoice-tab").setAttribute("aria-selected","false");$("certificate-form").classList.remove("hidden");$("invoice-form").classList.add("hidden");clearMsg()});
-$("invoice-form").addEventListener("submit",e=>{e.preventDefault();clearMsg();const p={invoiceDate:$("inv-date").value,dueDate:$("inv-due").value,customerName:$("inv-name").value.trim(),email:$("inv-email").value.trim(),address:$("inv-address").value.trim(),description:$("inv-description").value.trim(),bookTitle:$("inv-book").value.trim(),isbn:$("inv-isbn").value.trim(),quantity:Number($("inv-qty").value),rate:Number($("inv-rate").value),discount:Number($("inv-discount").value||0),taxRate:Number($("inv-tax").value||0),gstin:$("inv-gstin").value.trim(),paymentStatus:$("inv-payment").value,paymentMethod:$("inv-method").value.trim(),notes:$("inv-notes").value.trim()};if(!p.quantity||p.quantity<1||p.rate<0||p.discount<0||p.taxRate<0||p.taxRate>100){msg("Please check quantity, rate, discount and tax values.",true);return}try{const number=createLocalNumber("BBAP-INV-");invoicePdf({document_number:number,payload:p});msg("Invoice downloaded. Reference: "+number+". This number is generated in your browser and is not permanently reserved.")}catch(err){msg(err.message||"Unable to generate the invoice PDF.",true)}});
+$("invoice-form").addEventListener("submit",e=>{e.preventDefault();clearMsg();const p={invoiceDate:$("inv-date").value,dueDate:$("inv-due").value,customerName:$("inv-name").value.trim(),email:$("inv-email").value.trim(),address:$("inv-address").value.trim(),description:$("inv-description").value.trim(),phone:$("inv-phone").value.trim(),placeOfSupply:$("inv-place").value.trim(),customerGstin:$("inv-customer-gstin").value.trim(),hsnSac:"9983",terms:$("inv-notes").value.trim(),bookTitle:$("inv-book").value.trim(),isbn:$("inv-isbn").value.trim(),quantity:Number($("inv-qty").value),rate:Number($("inv-rate").value),discount:Number($("inv-discount").value||0),taxRate:Number($("inv-tax").value||0),gstin:$("inv-gstin").value.trim(),paymentStatus:$("inv-payment").value,paymentMethod:$("inv-method").value.trim(),notes:$("inv-notes").value.trim()};if(!p.quantity||p.quantity<1||p.rate<0||p.discount<0||p.taxRate<0||p.taxRate>100){msg("Please check quantity, rate, discount and tax values.",true);return}try{const number=createLocalNumber("BBAP-INV-");invoicePdf({document_number:number,payload:p});msg("Invoice downloaded. Reference: "+number+". This number is generated in your browser and is not permanently reserved.")}catch(err){msg(err.message||"Unable to generate the invoice PDF.",true)}});
 $("certificate-form").addEventListener("submit",async e=>{e.preventDefault();clearMsg();const p={authorName:$("cert-author").value.trim(),bookTitle:$("cert-title").value.trim(),isbn:$("cert-isbn").value.trim(),publicationDate:$("cert-date").value,certificateNote:$("cert-note").value.trim()};try{const number=createLocalNumber("BBAP-CERT-");await certificatePdf({document_number:number,payload:p});msg("Certificate downloaded. Reference: "+number+". This number is generated in your browser and is not permanently reserved.")}catch(err){msg(err.message||"Unable to generate the certificate PDF.",true)}});
 $("logout").addEventListener("click",async()=>{try{await fetch("/api/admin-logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"})}finally{location.replace("/admin/")}});
 async function start(){try{const s=await api("/api/admin-session");if(!s.authenticated){location.replace("/admin/");return}}catch(e){location.replace("/admin/")}}
