@@ -38,3 +38,4 @@ alter table public.bookbridge_documents enable row level security;
 revoke all on table public.bookbridge_documents from anon, authenticated;
 grant all on table public.bookbridge_documents to service_role;
 grant usage, select on sequence public.bookbridge_document_number_seq to service_role;
+grant usage, select on sequence public.bookbridge_documents_id_seq to service_role;
