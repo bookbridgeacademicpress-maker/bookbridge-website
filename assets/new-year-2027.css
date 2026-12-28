@@ -164,3 +164,109 @@
   .countdown-unit { width: 62px; min-height: 68px; padding: 8px 4px; }
   .countdown-unit span { font-size: .55rem; letter-spacing: .07em; }
 }
+
+
+/* SITE-WIDE NEW YEAR 2027 THEME */
+:root {
+  --navy: #0b3436;
+  --navy2: #145257;
+  --gold: #d8b66f;
+  --teal: #17666a;
+}
+html { scroll-behavior: smooth; }
+.site-header {
+  background: linear-gradient(105deg, #082f32 0%, #10474a 58%, #0b3436 100%) !important;
+  border-bottom: 2px solid rgba(216,182,111,.82) !important;
+  box-shadow: 0 8px 26px rgba(4,28,30,.16);
+}
+.nav a {
+  color: rgba(255,255,255,.88) !important;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.nav a:hover,
+.nav a.active,
+.nav a[aria-current="page"] {
+  color: #f1d59d !important;
+}
+.nav a.active::after,
+.nav a[aria-current="page"]::after,
+.nav a:hover::after {
+  background: #e0bf79 !important;
+}
+.nav .nav-cta,
+.nav a.nav-cta {
+  color: #123d3f !important;
+  background: linear-gradient(135deg,#f2dfb5,#d8b66f) !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12);
+}
+.nav .nav-cta:hover,
+.nav a.nav-cta:hover {
+  color: #092f32 !important;
+  transform: translateY(-2px);
+}
+.menu-toggle {
+  color: #f1d59d !important;
+  border-color: rgba(216,182,111,.55) !important;
+}
+.eyebrow,
+.section-heading .eyebrow,
+.intro-grid .eyebrow {
+  color: #a9823d !important;
+}
+.btn,
+.btn-gold,
+button:not(.menu-toggle),
+input[type="submit"] {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-gold,
+button:not(.menu-toggle),
+input[type="submit"] {
+  background: linear-gradient(135deg,#f2dfb5,#d8b66f) !important;
+  color: #123d3f !important;
+  border-color: #d8b66f !important;
+}
+.btn-gold:hover,
+button:not(.menu-toggle):hover,
+input[type="submit"]:hover {
+  box-shadow: 0 8px 20px rgba(11,52,54,.16);
+  transform: translateY(-1px);
+}
+.btn-outline-light {
+  border-color: #d8b66f !important;
+  color: #f1d59d !important;
+}
+.section-heading h2,
+.section h2,
+.cta-band h2 {
+  text-decoration-color: rgba(216,182,111,.55);
+}
+a:not(.nav a):not(.btn):not(.new-year-link) {
+  text-decoration-color: rgba(23,102,106,.35);
+}
+.footer {
+  background: linear-gradient(110deg,#082f32,#10474a 62%,#0b3436) !important;
+  border-top: 2px solid rgba(216,182,111,.72);
+}
+.footer > div > b,
+.footer a:hover,
+.footer a:focus-visible {
+  color: #f1d59d !important;
+}
+.section .card,
+.service-grid-animated .service-card,
+.book-card,
+.feature-card {
+  border-color: rgba(183,148,77,.28);
+}
+@media (max-width: 760px) {
+  .nav.open {
+    background: linear-gradient(160deg,#082f32,#145257) !important;
+    border: 1px solid rgba(216,182,111,.5);
+    box-shadow: 0 14px 30px rgba(4,28,30,.2);
+  }
+  .nav.open a { color: #fff !important; }
+  .nav.open a.active,
+  .nav.open a[aria-current="page"] { color: #f1d59d !important; }
+}
