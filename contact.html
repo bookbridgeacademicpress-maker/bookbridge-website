@@ -179,7 +179,6 @@
     .bb-published-reviews-intro { margin:0 0 20px; color:#7a8794; font-size:12px; line-height:1.7; }
     .bb-review-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
     .bb-published-review { min-width:0; padding:18px; border:1px solid #edf0f3; border-radius:11px; background:#fffdf9; }
-    .bb-published-review .bb-review-stars { margin-bottom:10px; color:#e99538; letter-spacing:2px; font-size:13px; }
     .bb-published-review p { margin:0 0 14px; color:#526174; font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
     .bb-published-review b { display:block; color:#24364a; font-size:11px; }
     .bb-published-review time { display:block; margin-top:4px; color:#9aa3ae; font-size:10px; }
@@ -401,15 +400,11 @@
         reviews.forEach(review => {
           const card = document.createElement('article');
           card.className = 'bb-published-review';
-          const stars = document.createElement('div');
-          stars.className = 'bb-review-stars';
-          stars.setAttribute('aria-label', 'Visitor review');
-          stars.textContent = '★★★★★';
           const message = document.createElement('p');
           message.textContent = String(review.message || '');
           const name = document.createElement('b');
           name.textContent = String(review.name || 'Visitor');
-          card.append(stars, message, name);
+          card.append(message, name);
           if (review.created_at) {
             const date = document.createElement('time');
             const parsed = new Date(review.created_at);
