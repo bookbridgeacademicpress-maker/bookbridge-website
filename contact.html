@@ -174,6 +174,18 @@
     .bb-review-card .feedback-status { margin:0; color:#24734d; font-size:12px; }
     .bb-review-card .feedback-status.error { color:#b42318; }
     .bb-contact-page .feedback-honeypot { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
+    .bb-published-reviews { width:min(1120px,100%); margin:34px auto 0; padding:28px; border:1px solid #ece8e1; border-radius:15px; background:#fff; box-shadow:0 10px 28px rgba(35,48,60,.06); }
+    .bb-published-reviews h2 { margin:0 0 7px; color:#1b3047; font:700 25px/1.2 "DM Sans",Arial,sans-serif; }
+    .bb-published-reviews-intro { margin:0 0 20px; color:#7a8794; font-size:12px; line-height:1.7; }
+    .bb-review-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .bb-published-review { min-width:0; padding:18px; border:1px solid #edf0f3; border-radius:11px; background:#fffdf9; }
+    .bb-published-review .bb-review-stars { margin-bottom:10px; color:#e99538; letter-spacing:2px; font-size:13px; }
+    .bb-published-review p { margin:0 0 14px; color:#526174; font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
+    .bb-published-review b { display:block; color:#24364a; font-size:11px; }
+    .bb-published-review time { display:block; margin-top:4px; color:#9aa3ae; font-size:10px; }
+    .bb-reviews-state { margin:0; color:#8a96a4; font-size:12px; }
+    @media(max-width:900px) { .bb-review-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:680px) { .bb-published-reviews { padding:22px 18px; } .bb-review-list { grid-template-columns:minmax(0,1fr); } }
     @media(max-width:900px) {
       .bb-contact-hero-inner { grid-template-columns:minmax(0,1fr) 310px; gap:28px; }
       .bb-contact-quicklinks { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -296,6 +308,13 @@
         </form>
       </section>
     </div>
+    <section class="bb-published-reviews" aria-labelledby="bb-published-reviews-title">
+      <h2 id="bb-published-reviews-title">Visitor Reviews</h2>
+      <p class="bb-published-reviews-intro">Experiences and feedback shared by visitors to BookBridge Academic Press.</p>
+      <div class="bb-review-list" id="bb-review-list" aria-live="polite">
+        <p class="bb-reviews-state">Loading reviews…</p>
+      </div>
+    </section>
   </section>
 </main>
 
@@ -330,7 +349,6 @@
   (() => {
     const form = document.getElementById('feedback-form');
     const status = document.getElementById('feedback-status');
-    const escapeText = value => String(value ?? '');
     const showStatus = (message, error = false) => {
       status.textContent = message;
       status.classList.toggle('error', error);
@@ -364,6 +382,54 @@
         button.textContent = 'Submit Review';
       }
     });
+    const reviewList = document.getElementById('bb-review-list');
+    const loadReviews = async () => {
+      if (!reviewList) return;
+      try {
+        const response = await fetch('/api/submit-feedback', { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Reviews are temporarily unavailable.');
+        const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+        reviewList.replaceChildren();
+        if (!reviews.length) {
+          const empty = document.createElement('p');
+          empty.className = 'bb-reviews-state';
+          empty.textContent = 'No visitor reviews have been shared yet. Be the first to leave one.';
+          reviewList.appendChild(empty);
+          return;
+        }
+        reviews.forEach(review => {
+          const card = document.createElement('article');
+          card.className = 'bb-published-review';
+          const stars = document.createElement('div');
+          stars.className = 'bb-review-stars';
+          stars.setAttribute('aria-label', 'Visitor review');
+          stars.textContent = '★★★★★';
+          const message = document.createElement('p');
+          message.textContent = String(review.message || '');
+          const name = document.createElement('b');
+          name.textContent = String(review.name || 'Visitor');
+          card.append(stars, message, name);
+          if (review.created_at) {
+            const date = document.createElement('time');
+            const parsed = new Date(review.created_at);
+            if (!Number.isNaN(parsed.getTime())) {
+              date.dateTime = parsed.toISOString();
+              date.textContent = parsed.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+              card.appendChild(date);
+            }
+          }
+          reviewList.appendChild(card);
+        });
+      } catch (error) {
+        reviewList.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'bb-reviews-state';
+        message.textContent = 'Visitor reviews could not be loaded right now. Please refresh the page later.';
+        reviewList.appendChild(message);
+      }
+    };
+    loadReviews();
   })();
 </script>
 <script src="/assets/main.js"></script>
