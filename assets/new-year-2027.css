@@ -270,3 +270,44 @@ a:not(.nav a):not(.btn):not(.new-year-link) {
   .nav.open a.active,
   .nav.open a[aria-current="page"] { color: #f1d59d !important; }
 }
+
+
+/* FULL-WIDTH ANIMATED NEW YEAR BANNERS */
+.new-year-banner {
+  min-height: 330px;
+  background: radial-gradient(ellipse at 50% 0%,rgba(214,174,91,.24),transparent 48%),linear-gradient(115deg,#06282d 0%,#0c4549 46%,#14565a 70%,#082f34 100%);
+  background-size:180% 180%;
+  animation:new-year-gradient-drift 14s ease-in-out infinite alternate;
+}
+.new-year-banner::before { width:420px;height:420px;border-color:rgba(235,205,145,.22);animation:new-year-orbit-spin 34s linear infinite; }
+.new-year-banner::after { width:520px;height:520px;border-color:rgba(235,205,145,.15);animation:new-year-orbit-spin 46s linear infinite reverse; }
+.new-year-banner .new-year-content { animation:new-year-content-enter .9s cubic-bezier(.2,.75,.25,1) both; }
+.new-year-banner .new-year-kicker { animation:new-year-fade-up .8s .1s both; }
+.new-year-banner .new-year-content h2 { animation:new-year-fade-up .9s .22s both; }
+.new-year-banner .new-year-message { animation:new-year-fade-up .9s .34s both; }
+.new-year-banner .new-year-link { animation:new-year-fade-up .9s .46s both; }
+.new-year-page-banner { min-height:285px;padding-top:48px;padding-bottom:48px; }
+.new-year-page-banner .new-year-content { max-width:900px; }
+.new-year-page-banner .new-year-content h2 { font-size:clamp(2.1rem,5vw,4rem); }
+.new-year-page-banner .new-year-message { max-width:720px; }
+.new-year-orbit { position:absolute;z-index:0;width:min(34vw,390px);aspect-ratio:1;border:1px solid rgba(231,198,131,.16);border-radius:50%;pointer-events:none; }
+.new-year-orbit::before,.new-year-orbit::after { content:"";position:absolute;inset:12%;border:1px solid rgba(231,198,131,.12);border-radius:50%; }
+.new-year-orbit::after { inset:25%; }
+.new-year-orbit-one { left:-9%;top:-48%;animation:new-year-orbit-spin 32s linear infinite; }
+.new-year-orbit-two { right:-9%;bottom:-60%;animation:new-year-orbit-spin 40s linear infinite reverse; }
+.new-year-banner .new-year-glow { width:7px;height:7px; }
+.new-year-banner .new-year-spark { text-shadow:0 0 18px rgba(241,216,164,.6); }
+@keyframes new-year-gradient-drift { 0%{background-position:0% 50%} 100%{background-position:100% 50%} }
+@keyframes new-year-orbit-spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes new-year-content-enter { from{opacity:0;transform:translateY(18px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes new-year-fade-up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:600px) {
+ .new-year-page-banner{min-height:260px;padding:38px 18px 42px}
+ .new-year-orbit{width:70vw}
+ .new-year-page-banner .new-year-content h2{font-size:clamp(1.8rem,8vw,2.7rem)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .new-year-banner,.new-year-banner::before,.new-year-banner::after,.new-year-orbit,
+ .new-year-banner .new-year-content,.new-year-banner .new-year-kicker,
+ .new-year-banner .new-year-content h2,.new-year-banner .new-year-message,.new-year-banner .new-year-link { animation:none!important; }
+}
