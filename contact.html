@@ -92,6 +92,180 @@
 
 
 
+
+    /* Contact page layout and review form */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      align-items: start;
+      gap: clamp(28px, 4vw, 56px);
+    }
+
+    .contact-layout > .content-copy,
+    .contact-layout > .feedback-panel {
+      min-width: 0;
+    }
+
+    .feedback-panel {
+      box-sizing: border-box;
+      width: 100%;
+      padding: clamp(24px, 3vw, 38px);
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(24, 39, 56, .08);
+    }
+
+    .feedback-panel .eyebrow {
+      margin: 0 0 12px;
+      color: #69b9b4;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .feedback-panel h2 {
+      margin: 0 0 12px;
+      color: #17243a;
+      font: 600 clamp(27px, 3vw, 36px)/1.18 "Playfair Display", Georgia, serif;
+    }
+
+    .feedback-panel > p:not(.eyebrow) {
+      margin: 0 0 24px;
+      color: #626b78;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .feedback-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .feedback-form label {
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+      color: #263449;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .feedback-form label span {
+      display: inline;
+      color: #818a98;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 13px 14px;
+      border: 1px solid #d9dee7;
+      border-radius: 8px;
+      background: #fbfcfe;
+      color: #202b3d;
+      font: 400 14px/1.5 "DM Sans", Arial, sans-serif;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .feedback-form input {
+      min-height: 48px;
+    }
+
+    .feedback-form textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      outline: none;
+      border-color: #66aaa6;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(102, 170, 166, .15);
+    }
+
+    .feedback-form button[type="submit"] {
+      justify-self: start;
+      min-width: 160px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 8px;
+      background: #173b45;
+      color: #fff;
+      font: 600 14px "DM Sans", Arial, sans-serif;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .feedback-form button[type="submit"]:hover {
+      background: #245966;
+      transform: translateY(-1px);
+    }
+
+    .feedback-form button[type="submit"]:disabled {
+      cursor: wait;
+      opacity: .7;
+      transform: none;
+    }
+
+    .feedback-note {
+      margin: 0;
+      color: #7b8491;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .feedback-status {
+      margin: 0;
+      color: #24734d;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .feedback-status.error {
+      color: #b42318;
+    }
+
+    .feedback-honeypot {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .feedback-panel {
+        max-width: 680px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contact-cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .feedback-panel {
+        padding: 24px 20px;
+      }
+      .feedback-form button[type="submit"] {
+        width: 100%;
+      }
+    }
+
   </style>
 </head>
 
@@ -173,7 +347,7 @@
         <label for="feedback-message">Write your review
           <textarea id="feedback-message" name="message" required placeholder="Share your experience with BookBridge..."></textarea>
         </label>
-        <button class="btn" type="submit">Send Feedback</button>
+        <button class="btn" type="submit">Submit Review</button>
         <label class="feedback-honeypot" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <p class="feedback-note">Your feedback is submitted directly on this website. No account or login is required.</p>
         <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
