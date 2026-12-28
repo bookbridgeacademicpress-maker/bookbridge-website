@@ -27,6 +27,7 @@
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/bookshelf.css">
+  <link rel="stylesheet" href="/assets/new-year-2027.css">
 
   <style>
     .brand-logo {
@@ -75,6 +76,27 @@
   </nav>
 
 </header>
+
+<section class="new-year-banner" aria-label="New Year 2027 greeting">
+  <span class="new-year-glow new-year-glow-one" aria-hidden="true"></span>
+  <span class="new-year-glow new-year-glow-two" aria-hidden="true"></span>
+  <div class="new-year-content">
+    <p class="new-year-kicker"><span aria-hidden="true">✦</span> COUNTING DOWN TO A NEW CHAPTER <span aria-hidden="true">✦</span></p>
+    <h2>Welcome <span>2027</span></h2>
+    <div class="new-year-countdown" id="new-year-countdown" role="timer" aria-label="Countdown to New Year 2027">
+      <div class="countdown-unit"><strong data-countdown-days>00</strong><span>Days</span></div>
+      <div class="countdown-unit"><strong data-countdown-hours>00</strong><span>Hours</span></div>
+      <div class="countdown-unit"><strong data-countdown-minutes>00</strong><span>Minutes</span></div>
+      <div class="countdown-unit"><strong data-countdown-seconds>00</strong><span>Seconds</span></div>
+    </div>
+    <p class="new-year-message">New ideas. New stories. New possibilities.<br>May the year ahead bring knowledge to more readers and every great idea closer to publication.</p>
+    <a class="new-year-link" href="/publish">Begin your publishing journey <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="new-year-side-note" aria-hidden="true">A YEAR OF POSSIBILITIES</div>
+  <div class="new-year-spark new-year-spark-a" aria-hidden="true">✧</div>
+  <div class="new-year-spark new-year-spark-b" aria-hidden="true">✦</div>
+  <div class="new-year-spark new-year-spark-c" aria-hidden="true">✧</div>
+</section>
 
 <main>
 
@@ -323,6 +345,37 @@
 </footer>
 
 
+<script>
+(function () {
+  const countdown = document.getElementById("new-year-countdown");
+  if (!countdown) return;
+  const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const fields = {
+    days: countdown.querySelector("[data-countdown-days]"),
+    hours: countdown.querySelector("[data-countdown-hours]"),
+    minutes: countdown.querySelector("[data-countdown-minutes]"),
+    seconds: countdown.querySelector("[data-countdown-seconds]")
+  };
+  function updateCountdown() {
+    const remaining = Math.max(0, target - Date.now());
+    const values = {
+      days: Math.floor(remaining / 86400000),
+      hours: Math.floor((remaining % 86400000) / 3600000),
+      minutes: Math.floor((remaining % 3600000) / 60000),
+      seconds: Math.floor((remaining % 60000) / 1000)
+    };
+    Object.keys(fields).forEach(function (key) {
+      fields[key].textContent = String(values[key]).padStart(2, "0");
+    });
+    if (remaining === 0) {
+      countdown.innerHTML = '<p class="new-year-arrived">✨ Happy New Year 2027! ✨</p>';
+      clearInterval(timer);
+    }
+  }
+  updateCountdown();
+  const timer = setInterval(updateCountdown, 1000);
+})();
+</script>
 <script src="/assets/main.js"></script>
 
 </body>
