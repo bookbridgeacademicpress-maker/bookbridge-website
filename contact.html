@@ -90,157 +90,8 @@
 
 
 
-    /* Contact page frequently asked questions */
-    .contact-faq { margin-top: 58px; }
-    .contact-faq-heading { max-width: 720px; margin-bottom: 22px; }
-    .contact-faq-heading h2 {
-      margin: 0 0 9px;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(25px, 3vw, 32px);
-      line-height: 1.25;
-    }
-    .contact-faq-heading > p:last-child { color: #687174; line-height: 1.65; margin: 0; }
-    .faq-list { display: grid; gap: 12px; }
-    .faq-item {
-      border: 1px solid rgba(31, 55, 58, .13);
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 5px 18px rgba(25, 36, 39, .035);
-      overflow: hidden;
-    }
-    .faq-item summary {
-      position: relative; cursor: pointer; list-style: none;
-      padding: 19px 52px 19px 21px; color: #203b40;
-      font-weight: 700; font-size: 15px; line-height: 1.5;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: '+'; position: absolute; right: 21px; top: 50%;
-      transform: translateY(-50%); color: #a27e43; font-size: 23px; font-weight: 400;
-    }
-    .faq-item[open] summary::after { content: '−'; }
-    .faq-answer { padding: 0 21px 19px; color: #687174; font-size: 14px; line-height: 1.75; }
-    .faq-answer p { margin: 0; }
-    @media (max-width: 480px) {
-      .contact-faq { margin-top: 42px; }
-      .faq-item summary { padding-left: 16px; }
-      .faq-answer { padding-left: 16px; }
-    }
-
-    /* Contact page feedback column */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
-      gap: 34px;
-      align-items: start;
-    }
-
-    .feedback-examples { margin-top: 58px; }
-    .feedback-examples-heading { max-width: 680px; margin-bottom: 22px; }
-    .feedback-examples-heading h2 {
-      margin: 0 0 9px;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(24px, 3vw, 31px);
-      line-height: 1.25;
-    }
-    .feedback-examples-heading > p:last-child { color: #687174; line-height: 1.65; margin: 0; }
-    .feedback-example-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .feedback-example {
-      padding: 20px;
-      border: 1px solid rgba(31, 55, 58, .12);
-      border-radius: 13px;
-      background: #fff;
-      box-shadow: 0 5px 18px rgba(25, 36, 39, .035);
-    }
-    .feedback-example span { color: #a27e43; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
-    .feedback-example p { color: #475457; font-size: 14px; line-height: 1.7; margin: 10px 0 0; }
-    @media (max-width: 760px) { .feedback-example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .feedback-example-grid { grid-template-columns: 1fr; } .feedback-examples { margin-top: 42px; } }
-
-    .feedback-panel {
-      padding: 30px;
-      border: 1px solid rgba(31, 55, 58, .12);
-      border-radius: 18px;
-      background: linear-gradient(145deg, #fbfaf7, #f2efe8);
-      box-shadow: 0 12px 30px rgba(25, 36, 39, .06);
-    }
-    .feedback-panel .eyebrow { margin: 0 0 10px; }
-    .feedback-panel h2 {
-      margin: 0 0 10px;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(25px, 3vw, 32px);
-      line-height: 1.2;
-    }
-    .feedback-panel > p { color: #687174; line-height: 1.7; margin: 0 0 22px; }
-    .feedback-form { display: grid; gap: 14px; }
-    .feedback-form label { display: grid; gap: 7px; color: #29383a; font-weight: 600; font-size: 13px; }
-    .feedback-form input, .feedback-form select, .feedback-form textarea {
-      width: 100%; box-sizing: border-box; border: 1px solid #d8d8d1;
-      border-radius: 9px; padding: 12px 13px; background: #fff;
-      color: #29383a; font: inherit; font-size: 14px;
-    }
-    .feedback-form textarea { min-height: 130px; resize: vertical; }
-    .feedback-form input:focus, .feedback-form select:focus, .feedback-form textarea:focus {
-      outline: 2px solid rgba(40, 112, 112, .2); border-color: #287070;
-    }
-    .feedback-form button {
-      justify-self: start; border: 0; cursor: pointer; font: inherit;
-    }
-
-    .feedback-form button.btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      justify-self: stretch;
-      width: 100%;
-      min-height: 50px;
-      padding: 14px 24px;
-      border: 1px solid #203b40;
-      border-radius: 9px;
-      background: #203b40;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      box-shadow: 0 5px 14px rgba(32, 59, 64, .16);
-      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-    .feedback-form button.btn:hover {
-      background: #2d5559;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(32, 59, 64, .2);
-    }
-    .feedback-form button.btn:focus-visible {
-      outline: 3px solid rgba(183, 154, 102, .55);
-      outline-offset: 3px;
-    }
 
 
-    .feedback-honeypot { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
-    .feedback-status { margin:0; font-size:13px; line-height:1.5; color:#28704f; }
-    .feedback-status.error { color:#a33e35; }
-    .public-reviews { margin-top:58px; }
-    .public-review-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-    .public-review-card { padding:20px; border:1px solid rgba(31,55,58,.12); border-radius:13px; background:#fff; box-shadow:0 5px 18px rgba(25,36,39,.035); }
-    .public-review-card h3 { margin:0 0 5px; color:#203b40; font-size:15px; }
-    .public-review-card .review-meta { margin:0 0 10px; color:#a27e43; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-    .public-review-card .review-message { margin:0; color:#475457; font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
-    @media(max-width:600px){.public-review-list{grid-template-columns:1fr}.public-reviews{margin-top:42px}}
-
-    .feedback-note { font-size: 12px; color: #737c7d; line-height: 1.5; margin: 0; }
-    @media (max-width: 800px) {
-      .contact-layout { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .feedback-panel { padding: 22px 18px; }
-    }
-
-    @media (max-width: 600px) {
-      .brand-logo {
-        width: 155px;
-        max-height: 55px;
-      }
-    }
   </style>
 </head>
 
@@ -331,52 +182,6 @@
     </div>
 
 
-    <section class="public-reviews" aria-labelledby="public-reviews-title">
-      <div class="contact-faq-heading">
-        <p class="eyebrow">FROM OUR COMMUNITY</p>
-        <h2 id="public-reviews-title">Visitor Reviews &amp; Feedback</h2>
-        <p>Read feedback shared by visitors and authors.</p>
-      </div>
-      <div class="public-review-list" id="public-review-list" aria-live="polite"><p class="feedback-note">Loading feedback…</p></div>
-    </section>
-
-    <section class="contact-faq" aria-labelledby="contact-faq-title">
-      <div class="contact-faq-heading">
-        <p class="eyebrow">HELP &amp; INFORMATION</p>
-        <h2 id="contact-faq-title">Frequently Asked Questions</h2>
-        <p>Find answers to common questions about our books and publishing support.</p>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>How can I enquire about a book?</summary>
-          <div class="faq-answer"><p>Contact us by email or WhatsApp with the book title and your question. We’ll help you with the available details and next steps.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>What publishing support does BookBridge provide?</summary>
-          <div class="faq-answer"><p>Our support includes manuscript formatting, editing and proofreading, cover design, ISBN assistance, publishing setup guidance, print-on-demand and distribution support, and author promotion.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Can I submit my manuscript for publishing support?</summary>
-          <div class="faq-answer"><p>Yes. Authors can contact us with a brief description of their manuscript, its subject area, and the support they are looking for. We can then discuss the suitable next steps.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Can you help with ISBN and publishing setup?</summary>
-          <div class="faq-answer"><p>We provide ISBN assistance and guidance with publishing setup. The requirements and process depend on the publication and its format.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Do you support print and book distribution?</summary>
-          <div class="faq-answer"><p>We provide print-on-demand and distribution support. Available options can vary by book, format, and intended markets, so please contact us with your requirements.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Who can contact BookBridge Academic Press?</summary>
-          <div class="faq-answer"><p>Authors, students, educators, researchers, readers, and institutions can contact us for book enquiries, publishing support, or institutional discussions.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>How do I get in touch?</summary>
-          <div class="faq-answer"><p>Email us at <a href="mailto:bookbridgeacademicpress@gmail.com">bookbridgeacademicpress@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/917013807906" target="_blank" rel="noopener">+91 70138 07906</a>.</p></div>
-        </details>
-      </div>
-    </section>
   </section>
 </main>
 
@@ -411,43 +216,12 @@
   (() => {
     const form = document.getElementById('feedback-form');
     const status = document.getElementById('feedback-status');
-    const reviewList = document.getElementById('public-review-list');
     const escapeText = value => String(value ?? '');
     const showStatus = (message, error = false) => {
       status.textContent = message;
       status.classList.toggle('error', error);
     };
-    const loadReviews = async () => {
-      try {
-        const response = await fetch('/api/submit-feedback', { cache: 'no-store' });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Could not load feedback.');
-        reviewList.replaceChildren();
-        if (!Array.isArray(data.reviews) || data.reviews.length === 0) {
-          const empty = document.createElement('p');
-          empty.className = 'feedback-note';
-          empty.textContent = 'Be the first to share feedback with BookBridge.';
-          reviewList.appendChild(empty);
-          return;
-        }
-        data.reviews.forEach(review => {
-          const card = document.createElement('article');
-          card.className = 'public-review-card';
-          const heading = document.createElement('h3');
-          heading.textContent = escapeText(review.name || 'Visitor');
-          const meta = document.createElement('p');
-          meta.className = 'review-meta';
-          meta.textContent = escapeText(review.feedback_type || 'Feedback');
-          const message = document.createElement('p');
-          message.className = 'review-message';
-          message.textContent = escapeText(review.message);
-          card.append(heading, meta, message);
-          reviewList.appendChild(card);
-        });
-      } catch (_) {
-        reviewList.textContent = 'Feedback is temporarily unavailable. Please try again later.';
-      }
-    };
+
     form?.addEventListener('submit', async event => {
       event.preventDefault();
       const button = form.querySelector('button[type="submit"]');
@@ -469,7 +243,6 @@
         if (!response.ok) throw new Error(data.error || 'Your feedback could not be submitted. Please try again.');
         form.reset();
         showStatus('Thank you! Your feedback has been published on the website.');
-        await loadReviews();
       } catch (error) {
         showStatus(error.message || 'Your feedback could not be submitted. Please try again.', true);
       } finally {
@@ -477,7 +250,6 @@
         button.textContent = 'Submit Review';
       }
     });
-    loadReviews();
   })();
 </script>
 <script src="/assets/main.js"></script>
