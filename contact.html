@@ -215,6 +215,18 @@
       outline-offset: 3px;
     }
 
+
+    .feedback-honeypot { position:absolute !important; left:-10000px !important; width:1px !important; height:1px !important; overflow:hidden !important; }
+    .feedback-status { margin:0; font-size:13px; line-height:1.5; color:#28704f; }
+    .feedback-status.error { color:#a33e35; }
+    .public-reviews { margin-top:58px; }
+    .public-review-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .public-review-card { padding:20px; border:1px solid rgba(31,55,58,.12); border-radius:13px; background:#fff; box-shadow:0 5px 18px rgba(25,36,39,.035); }
+    .public-review-card h3 { margin:0 0 5px; color:#203b40; font-size:15px; }
+    .public-review-card .review-meta { margin:0 0 10px; color:#a27e43; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .public-review-card .review-message { margin:0; color:#475457; font-size:14px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    @media(max-width:600px){.public-review-list{grid-template-columns:1fr}.public-reviews{margin-top:42px}}
+
     .feedback-note { font-size: 12px; color: #737c7d; line-height: 1.5; margin: 0; }
     @media (max-width: 800px) {
       .contact-layout { grid-template-columns: 1fr; }
@@ -318,10 +330,22 @@
           <textarea id="feedback-message" name="message" required placeholder="Write your review or feedback..."></textarea>
         </label>
         <button class="btn" type="submit">Send Feedback</button>
-        <p class="feedback-note">Your email app will open with your message ready to send to BookBridge.</p>
+        <label class="feedback-honeypot" aria-hidden="true">Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p class="feedback-note">Your feedback is submitted directly on this website. No account or login is required.</p>
+        <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
       </form>
     </aside>
     </div>
+
+
+    <section class="public-reviews" aria-labelledby="public-reviews-title">
+      <div class="contact-faq-heading">
+        <p class="eyebrow">FROM OUR COMMUNITY</p>
+        <h2 id="public-reviews-title">Visitor Reviews &amp; Feedback</h2>
+        <p>Read feedback shared by visitors and authors.</p>
+      </div>
+      <div class="public-review-list" id="public-review-list" aria-live="polite"><p class="feedback-note">Loading feedback…</p></div>
+    </section>
 
     <section class="contact-faq" aria-labelledby="contact-faq-title">
       <div class="contact-faq-heading">
@@ -391,16 +415,77 @@
 </footer>
 
 <script>
-  document.getElementById('feedback-form')?.addEventListener('submit', function (event) {
-    event.preventDefault();
-    const name = document.getElementById('feedback-name').value.trim() || 'Not provided';
-    const type = document.getElementById('feedback-type').value;
-    const message = document.getElementById('feedback-message').value.trim();
-    if (!type || !message) return;
-    const subject = encodeURIComponent('BookBridge ' + type);
-    const body = encodeURIComponent('Name: ' + name + '\\nType: ' + type + '\\n\\n' + message);
-    window.location.href = 'mailto:bookbridgeacademicpress@gmail.com?subject=' + subject + '&body=' + body;
-  });
+  (() => {
+    const form = document.getElementById('feedback-form');
+    const status = document.getElementById('feedback-status');
+    const reviewList = document.getElementById('public-review-list');
+    const escapeText = value => String(value ?? '');
+    const showStatus = (message, error = false) => {
+      status.textContent = message;
+      status.classList.toggle('error', error);
+    };
+    const loadReviews = async () => {
+      try {
+        const response = await fetch('/api/submit-feedback', { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load feedback.');
+        reviewList.replaceChildren();
+        if (!Array.isArray(data.reviews) || data.reviews.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'feedback-note';
+          empty.textContent = 'Be the first to share feedback with BookBridge.';
+          reviewList.appendChild(empty);
+          return;
+        }
+        data.reviews.forEach(review => {
+          const card = document.createElement('article');
+          card.className = 'public-review-card';
+          const heading = document.createElement('h3');
+          heading.textContent = escapeText(review.name || 'Visitor');
+          const meta = document.createElement('p');
+          meta.className = 'review-meta';
+          meta.textContent = escapeText(review.feedback_type || 'Feedback');
+          const message = document.createElement('p');
+          message.className = 'review-message';
+          message.textContent = escapeText(review.message);
+          card.append(heading, meta, message);
+          reviewList.appendChild(card);
+        });
+      } catch (_) {
+        reviewList.textContent = 'Feedback is temporarily unavailable. Please try again later.';
+      }
+    };
+    form?.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const name = document.getElementById('feedback-name').value.trim();
+      const type = document.getElementById('feedback-type').value;
+      const message = document.getElementById('feedback-message').value.trim();
+      const website = form.elements.website.value.trim();
+      if (!type || !message) return;
+      button.disabled = true;
+      button.textContent = 'Submitting…';
+      showStatus('');
+      try {
+        const response = await fetch('/api/submit-feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, type, message, website })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Your feedback could not be submitted. Please try again.');
+        form.reset();
+        showStatus('Thank you! Your feedback has been published on the website.');
+        await loadReviews();
+      } catch (error) {
+        showStatus(error.message || 'Your feedback could not be submitted. Please try again.', true);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Send Feedback';
+      }
+    });
+    loadReviews();
+  })();
 </script>
 <script src="/assets/main.js"></script>
 </body>
