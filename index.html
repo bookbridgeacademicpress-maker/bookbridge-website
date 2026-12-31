@@ -348,33 +348,48 @@
 
 <script>
 (function () {
+  const banner = document.querySelector(".new-year-banner");
   const countdown = document.getElementById("new-year-countdown");
-  if (!countdown) return;
-  const target = new Date("2027-01-01T00:00:00+05:30").getTime();
-  const fields = {
-    days: countdown.querySelector("[data-countdown-days]"),
-    hours: countdown.querySelector("[data-countdown-hours]"),
-    minutes: countdown.querySelector("[data-countdown-minutes]"),
-    seconds: countdown.querySelector("[data-countdown-seconds]")
-  };
-  function updateCountdown() {
-    const remaining = Math.max(0, target - Date.now());
+  if (!banner || !countdown) return;
+
+  const newYearStarts = new Date("2027-01-01T00:00:00+05:30").getTime();
+  const celebrationEnds = new Date("2027-01-02T00:00:00+05:30").getTime();
+
+  function showEvergreenBanner() {
+    banner.innerHTML = '<div class="new-year-content"><p class="new-year-kicker">BOOKBRIDGE ACADEMIC PRESS</p><h2>Every Great Idea<br><span>Deserves to Be Published.</span></h2><p class="new-year-message">From manuscript preparation to publishing support, take the next step in sharing your work with the world.</p><a class="new-year-link" href="/publish">Explore Publishing With Us <span aria-hidden="true">↗</span></a></div><div class="new-year-side-note" aria-hidden="true">CONNECTING AUTHORS TO THE WORLD</div><span class="new-year-glow new-year-glow-one" aria-hidden="true"></span><span class="new-year-glow new-year-glow-two" aria-hidden="true"></span><span class="new-year-spark new-year-spark-a" aria-hidden="true">✧</span><span class="new-year-spark new-year-spark-b" aria-hidden="true">✦</span><span class="new-year-spark new-year-spark-c" aria-hidden="true">✧</span>';
+  }
+
+  function updateBanner() {
+    const now = Date.now();
+
+    if (now >= celebrationEnds) {
+      showEvergreenBanner();
+      clearInterval(timer);
+      return;
+    }
+
+    if (now >= newYearStarts) {
+      countdown.innerHTML = '<p class="new-year-arrived">✨ Happy New Year 2027! ✨</p>';
+      clearInterval(timer);
+      return;
+    }
+
+    const remaining = newYearStarts - now;
     const values = {
       days: Math.floor(remaining / 86400000),
       hours: Math.floor((remaining % 86400000) / 3600000),
       minutes: Math.floor((remaining % 3600000) / 60000),
       seconds: Math.floor((remaining % 60000) / 1000)
     };
-    Object.keys(fields).forEach(function (key) {
-      fields[key].textContent = String(values[key]).padStart(2, "0");
+
+    Object.keys(values).forEach(function (key) {
+      const field = countdown.querySelector("[data-countdown-" + key + "]");
+      if (field) field.textContent = String(values[key]).padStart(2, "0");
     });
-    if (remaining === 0) {
-      countdown.innerHTML = '<p class="new-year-arrived">✨ Happy New Year 2027! ✨</p>';
-      clearInterval(timer);
-    }
   }
-  updateCountdown();
-  const timer = setInterval(updateCountdown, 1000);
+
+  updateBanner();
+  const timer = setInterval(updateBanner, 1000);
 })();
 </script>
 <script src="/assets/main.js"></script>
