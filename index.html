@@ -81,7 +81,7 @@
   <span class="new-year-glow new-year-glow-one" aria-hidden="true"></span>
   <span class="new-year-glow new-year-glow-two" aria-hidden="true"></span>
   <div class="new-year-content">
-    <p class="new-year-kicker"><span aria-hidden="true">✦</span> COUNTING DOWN TO A NEW CHAPTER <span aria-hidden="true">✦</span></p>
+    <p class="new-year-kicker"><span aria-hidden="true">✦</span> A NEW CHAPTER BEGINS <span aria-hidden="true">✦</span></p>
     <h2>Welcome <span>2027</span></h2>
     <div class="new-year-countdown" id="new-year-countdown" role="timer" aria-label="Countdown to New Year 2027">
       <div class="countdown-unit"><strong data-countdown-days>00</strong><span>Days</span></div>
@@ -369,7 +369,10 @@
     }
 
     if (now >= newYearStarts) {
-      countdown.innerHTML = '<p class="new-year-arrived">✨ Happy New Year 2027! ✨</p>';
+      banner.classList.add("is-celebrating");
+      const kicker = banner.querySelector(".new-year-kicker");
+      if (kicker) kicker.innerHTML = '<span aria-hidden="true">✦</span> A NEW CHAPTER BEGINS <span aria-hidden="true">✦</span>';
+      countdown.innerHTML = '<p class="new-year-arrived"><span aria-hidden="true">✧</span> Happy New Year 2027! <span aria-hidden="true">✧</span></p>';
       clearInterval(timer);
       return;
     }
