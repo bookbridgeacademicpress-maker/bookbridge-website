@@ -372,7 +372,7 @@
       banner.classList.add("is-celebrating");
       const kicker = banner.querySelector(".new-year-kicker");
       if (kicker) kicker.innerHTML = '<span aria-hidden="true">✦</span> A NEW CHAPTER BEGINS <span aria-hidden="true">✦</span>';
-      countdown.innerHTML = '<p class="new-year-arrived"><span aria-hidden="true">✧</span> Happy New Year 2027! <span aria-hidden="true">✧</span></p>';
+      countdown.innerHTML = '<span class="new-year-arrived" aria-hidden="true"></span>';
       clearInterval(timer);
       return;
     }
