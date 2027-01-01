@@ -355,3 +355,39 @@ a:not(.nav a):not(.btn):not(.new-year-link) {
   .new-year-banner.is-celebrating .new-year-content h2 span,
   .new-year-banner.is-celebrating .new-year-arrived { animation: none; }
 }
+
+
+/* Make the celebration headline a clear visual focal point */
+.new-year-banner.is-celebrating .new-year-kicker {
+  gap: 16px;
+  margin: 0 auto 22px;
+  padding: 13px 25px;
+  color: #fff0c9;
+  background: linear-gradient(110deg, rgba(226,190,117,.20), rgba(255,244,214,.10), rgba(226,190,117,.20));
+  border: 1px solid rgba(248,220,164,.72);
+  border-radius: 999px;
+  box-shadow: 0 0 0 5px rgba(239,211,157,.055), 0 8px 30px rgba(0,0,0,.16), 0 0 28px rgba(239,211,157,.18);
+  font-size: clamp(.95rem, 1.8vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: clamp(.12em, .38vw, .22em);
+  text-shadow: 0 1px 14px rgba(255,226,167,.32);
+  animation: celebration-kicker-glow 3s ease-in-out infinite;
+}
+.new-year-banner.is-celebrating .new-year-kicker span {
+  padding: 0;
+  font-size: 1.25em;
+  color: #ffe4a8;
+  text-shadow: 0 0 16px rgba(255,226,167,.8);
+}
+@media (max-width: 600px) {
+  .new-year-banner.is-celebrating .new-year-kicker {
+    gap: 9px;
+    margin-bottom: 18px;
+    padding: 11px 15px;
+    font-size: clamp(.72rem, 3.1vw, .9rem);
+    letter-spacing: .11em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-year-banner.is-celebrating .new-year-kicker { animation: none; }
+}
