@@ -311,3 +311,47 @@ a:not(.nav a):not(.btn):not(.new-year-link) {
  .new-year-banner .new-year-content,.new-year-banner .new-year-kicker,
  .new-year-banner .new-year-content h2,.new-year-banner .new-year-message,.new-year-banner .new-year-link { animation:none!important; }
 }
+
+
+/* Elevated New Year celebration state */
+.new-year-banner.is-celebrating .new-year-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 9px 17px;
+  color: #f7e5b8;
+  background: rgba(239, 211, 157, .09);
+  border: 1px solid rgba(239, 211, 157, .38);
+  border-radius: 999px;
+  box-shadow: 0 0 28px rgba(239, 211, 157, .10);
+  animation: celebration-kicker-glow 3s ease-in-out infinite;
+}
+.new-year-banner.is-celebrating .new-year-content h2 span {
+  background: linear-gradient(100deg, #f8e7bd 10%, #d7ad60 48%, #fff0c9 72%, #d7ad60 95%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: celebration-gold-shimmer 5s linear infinite;
+}
+.new-year-banner.is-celebrating .new-year-arrived {
+  display: inline-block;
+  margin: 16px 0 2px;
+  padding: 10px 22px;
+  color: #fff0c9;
+  background: linear-gradient(120deg, rgba(214,174,91,.20), rgba(255,255,255,.07), rgba(214,174,91,.20));
+  border: 1px solid rgba(241,216,164,.42);
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.13), 0 0 24px rgba(241,216,164,.10);
+  letter-spacing: .015em;
+  animation: celebration-arrive 1s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes celebration-gold-shimmer { to { background-position: 220% center; } }
+@keyframes celebration-kicker-glow { 0%,100% { box-shadow: 0 0 18px rgba(239,211,157,.07); } 50% { box-shadow: 0 0 30px rgba(239,211,157,.20); } }
+@keyframes celebration-arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .new-year-banner.is-celebrating .new-year-kicker,
+  .new-year-banner.is-celebrating .new-year-content h2 span,
+  .new-year-banner.is-celebrating .new-year-arrived { animation: none; }
+}
