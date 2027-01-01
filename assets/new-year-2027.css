@@ -391,3 +391,7 @@ a:not(.nav a):not(.btn):not(.new-year-link) {
 @media (prefers-reduced-motion: reduce) {
   .new-year-banner.is-celebrating .new-year-kicker { animation: none; }
 }
+
+
+/* Hide the retired countdown row after New Year arrives */
+.new-year-banner.is-celebrating .new-year-countdown { display: none; }
